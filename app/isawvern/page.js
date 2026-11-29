@@ -61,8 +61,11 @@ function Reveal({ children, className = '', stagger = false, y = 46 }) {
 const VERN_SITE = 'https://i-saw-vern-44cfc45c.base44.app';
 
 /* ---------------- Vern voice agent (ElevenLabs) ---------------- */
-// Demo voice agent: procedural-only case file intake + Virginia public defender office routing.
-const VERN_AGENT_ID = 'agent_0801m80esk16f4zswembvrt2tgjr';
+// Demo voice agent: PD office receptionist. Takes a five-field message (client name, court,
+// next court date, case number, callback number), never collects case facts, routes
+// emergencies to 911 and crisis calls to 988. Zero-retention mode on.
+// Previous navigator/case-file agent: agent_0801m80esk16f4zswembvrt2tgjr
+const VERN_AGENT_ID = 'agent_5801m8kfyp1nea0aqwszb4v3m71y';
 const VERN_WIDGET_SRC = 'https://unpkg.com/@elevenlabs/convai-widget-embed';
 
 function useVernWidget() {
@@ -146,10 +149,10 @@ const GAPS = [
 ];
 
 const HOW_STEPS = [
-  { k: '01', title: 'Tell Vern', body: 'Describe the situation in plain words: the notice, the hearing, the deadline. Vern asks only what he needs to place you on the procedural map.' },
-  { k: '02', title: 'Map the path', body: 'Vern names the stage you are in, the documents that govern it, and the deadlines attached, then lays out the next steps in plain language.' },
-  { k: '03', title: 'Seal the record', body: 'In development: each instruction and source is hashed and anchored to a public ledger with a timestamp, so what you were told becomes verifiable.' },
-  { k: '04', title: 'Hand off to counsel', body: 'When a matter needs a licensed attorney, Vern says so and routes you to your counsel or a partner defender office instead of guessing.' },
+  { k: '01', title: 'Call Vern', body: 'Vern answers the office line so every caller reaches someone. Leave a message with five details (client name, court, next court date, case number, callback number) or ask which office covers your court.' },
+  { k: '02', title: 'Keep the facts for counsel', body: 'Vern never asks what happened, and he kindly stops anyone who starts to say. Case details belong in a protected conversation with your lawyer, not on a phone line.' },
+  { k: '03', title: 'Seal the record', body: 'In development: each message and handoff is hashed and anchored to a public ledger with a timestamp, so the office has a tamper-evident record of who called and when.' },
+  { k: '04', title: 'Hand off to counsel', body: 'Vern reads your message back, then passes it to the attorney or gives you the right public defender office. Emergencies go to 911, and anyone in crisis hears about 988.' },
 ];
 
 const DEFENDER_POINTS = [
@@ -193,13 +196,13 @@ export default function ISawVernPage() {
               <a href="#defenders" className="rounded-full border border-sky-light/40 bg-navy-900/30 px-7 py-3.5 text-sm font-semibold text-cream backdrop-blur-sm transition-colors hover:border-wheat hover:text-wheat-light">For defender offices &amp; firms</a>
             </div>
             <p id="talk-to-vern" className="mt-5 max-w-xl font-mono text-[10px] uppercase leading-relaxed tracking-[0.16em] text-sky-light/60">
-              Live demo &middot; Vern builds your case file, then points you to your public defender office. He&rsquo;s an AI, not a lawyer: what you tell him is recorded and is not protected like a conversation with your lawyer. You can skip your account and give only your court details. Not legal advice &middot; Not affiliated with VIDC.
+              Live demo &middot; Vern is an AI receptionist, not a lawyer. He takes a message for the attorney or points you to your public defender office. Please don&rsquo;t tell him what happened in your case: this call isn&rsquo;t protected like a conversation with your lawyer. Emergency: call 911. In crisis: call or text 988. Demo only, messages aren&rsquo;t sent to any office. Not legal advice &middot; Not affiliated with VIDC.
             </p>
           </div>
           <div className="relative mx-auto w-full max-w-sm lg:max-w-md">
             <div className="overflow-hidden rounded-3xl border border-white/10 bg-navy-900 shadow-2xl shadow-black/50">
               <div className="flex items-center justify-between border-b border-white/10 px-5 py-3">
-                <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-sky-light/60">Vern &middot; navigator</span>
+                <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-sky-light/60">Vern &middot; receptionist</span>
                 <span className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-wheat-light">
                   <span className="h-1.5 w-1.5 rounded-full bg-wheat-light" style={{ animation: 'pulse 2s cubic-bezier(0.4,0,0.6,1) infinite' }} />
                   listening
@@ -210,11 +213,11 @@ export default function ISawVernPage() {
                 <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_45%,transparent_35%,rgba(8,26,43,0.65)_100%)]" />
                 <div className="absolute bottom-4 left-4 border-l-2 border-wheat pl-3">
                   <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-sky-light/60">Vern</p>
-                  <p className="font-serif text-xl text-cream">Legal navigator</p>
+                  <p className="font-serif text-xl text-cream">AI receptionist</p>
                 </div>
               </div>
             </div>
-            <p className="mt-4 text-center font-mono text-[10px] uppercase tracking-[0.18em] text-sky-light/50">Navigator mode: on &middot; Licensed attorney: no</p>
+            <p className="mt-4 text-center font-mono text-[10px] uppercase tracking-[0.18em] text-sky-light/50">Receptionist mode: on &middot; Licensed attorney: no</p>
           </div>
         </div>
       </section>
@@ -247,7 +250,7 @@ export default function ISawVernPage() {
         <div className="mx-auto max-w-6xl">
           <Reveal>
             <p className="mb-3 font-mono text-xs uppercase tracking-[0.25em] text-wheat-light">How it works</p>
-            <h2 className="font-serif max-w-3xl text-3xl font-medium leading-[1.15] text-cream md:text-5xl">Tell. Map. Seal. Hand off.</h2>
+            <h2 className="font-serif max-w-3xl text-3xl font-medium leading-[1.15] text-cream md:text-5xl">Call. Protect. Seal. Hand off.</h2>
           </Reveal>
           <Reveal stagger className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {HOW_STEPS.map((s) => (
@@ -270,7 +273,7 @@ export default function ISawVernPage() {
               A navigator for the client. <span className="italic text-wheat-light">An integrity layer for the office.</span>
             </h2>
             <p className="mt-6 max-w-3xl text-lg leading-relaxed text-sky-light/80">
-              We are seeking a founding public defender office or law group to shape a pilot. Vern prepares clients before they reach counsel; the ledger gives the office a tamper-evident record of intake and discovery.
+              We are seeking a founding public defender office or law group to shape a pilot. Vern answers the office line and takes clean messages, with no case facts spoken on an unprotected call; the ledger gives the office a tamper-evident record of intake and discovery.
             </p>
           </Reveal>
           <Reveal stagger className="mt-14 grid gap-6 md:grid-cols-2">
