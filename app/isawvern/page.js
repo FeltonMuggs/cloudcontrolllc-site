@@ -66,17 +66,21 @@ const VERN_SITE = 'https://i-saw-vern-44cfc45c.base44.app';
 // emergencies to 911 and crisis calls to 988. Zero-retention mode on.
 // Previous navigator/case-file agent: agent_0801m80esk16f4zswembvrt2tgjr
 const VERN_AGENT_ID = 'agent_5801m8kfyp1nea0aqwszb4v3m71y';
+// Paused Nov 29, 2026: ElevenLabs credits are used up until the Dec 5 reset.
+// Set back to true to turn the corner widget and "Talk to Vern" button on again.
+const VERN_WIDGET_ENABLED = false;
 const VERN_WIDGET_SRC = 'https://unpkg.com/@elevenlabs/convai-widget-embed';
 
-function useVernWidget() {
+function useVernWidget(enabled) {
   useEffect(() => {
+    if (!enabled) return;
     if (document.querySelector(`script[src="${VERN_WIDGET_SRC}"]`)) return;
     const s = document.createElement('script');
     s.src = VERN_WIDGET_SRC;
     s.async = true;
     s.type = 'text/javascript';
     document.body.appendChild(s);
-  }, []);
+  }, [enabled]);
 }
 
 // Opens the corner call widget. Falls back to pointing at it if the widget hasn't loaded yet.
@@ -164,7 +168,7 @@ const DEFENDER_POINTS = [
 
 export default function ISawVernPage() {
   useSmoothScroll();
-  useVernWidget();
+  useVernWidget(VERN_WIDGET_ENABLED);
   return (
     <main id="top" className="relative bg-navy-deep">
       <Nav />
@@ -191,12 +195,14 @@ export default function ISawVernPage() {
               Vern is an AI legal navigator for people who feel the justice system is being used against them. He reads the record, names the procedure, and shows the next move &mdash; with every step headed for a public ledger so the account can&rsquo;t be rewritten later.
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-4">
-              <a href="#talk-to-vern" onClick={talkToVern} className="rounded-full bg-wheat px-7 py-3.5 text-sm font-semibold text-navy-900 shadow-xl shadow-wheat/25 transition-transform hover:scale-[1.04] active:scale-95">Talk to Vern &rarr;</a>
+              {VERN_WIDGET_ENABLED && (
+                <a href="#talk-to-vern" onClick={talkToVern} className="rounded-full bg-wheat px-7 py-3.5 text-sm font-semibold text-navy-900 shadow-xl shadow-wheat/25 transition-transform hover:scale-[1.04] active:scale-95">Talk to Vern &rarr;</a>
+              )}
               <a href={`${VERN_SITE}/case-file`} target="_blank" rel="noopener noreferrer" className="rounded-full border border-wheat/60 bg-navy-900/30 px-7 py-3.5 text-sm font-semibold text-wheat-light backdrop-blur-sm transition-colors hover:border-wheat hover:text-wheat">Upload your papers</a>
               <a href="#defenders" className="rounded-full border border-sky-light/40 bg-navy-900/30 px-7 py-3.5 text-sm font-semibold text-cream backdrop-blur-sm transition-colors hover:border-wheat hover:text-wheat-light">For defender offices &amp; firms</a>
             </div>
             <p id="talk-to-vern" className="mt-5 max-w-xl font-mono text-[10px] uppercase leading-relaxed tracking-[0.16em] text-sky-light/60">
-              Live demo &middot; Vern is an AI receptionist, not a lawyer. He takes a message for the attorney or points you to your public defender office. Please don&rsquo;t tell him what happened in your case: this call isn&rsquo;t protected like a conversation with your lawyer. Emergency: call 911. In crisis: call or text 988. Demo only, messages aren&rsquo;t sent to any office. Not legal advice &middot; Not affiliated with VIDC.
+              {VERN_WIDGET_ENABLED ? 'Live demo' : 'Live demo paused until Dec 5'} &middot; Vern is an AI receptionist, not a lawyer. He takes a message for the attorney or points you to your public defender office. Please don&rsquo;t tell him what happened in your case: this call isn&rsquo;t protected like a conversation with your lawyer. Emergency: call 911. In crisis: call or text 988. Demo only, messages aren&rsquo;t sent to any office. Not legal advice &middot; Not affiliated with VIDC.
             </p>
           </div>
           <div className="relative mx-auto w-full max-w-sm lg:max-w-md">
@@ -325,7 +331,7 @@ export default function ISawVernPage() {
           <p className="text-sm text-sky-light/60">&copy; {new Date().getFullYear()} Cloud Control LLC &mdash; All Rights Reserved.</p>
         </div>
       </footer>
-      <elevenlabs-convai agent-id={VERN_AGENT_ID}></elevenlabs-convai>
+      {VERN_WIDGET_ENABLED && <elevenlabs-convai agent-id={VERN_AGENT_ID}></elevenlabs-convai>}
     </main>
   );
 }
