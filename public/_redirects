@@ -2,3 +2,6 @@
 /swan/* /broker/:splat 301
 /dnai/wallet /dnai/#demo 301
 /dnai/wallet/* /dnai/#demo 301
+/PoW /pow/ 301
+/POW /pow/ 301
+/Pow /pow/ 301

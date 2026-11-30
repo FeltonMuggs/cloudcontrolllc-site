@@ -51,4 +51,9 @@
     <priority>0.6</priority>
   </url>
 
+  <url>
+    <loc>https://cloudcontrolllc.com/pow/</loc>
+    <priority>0.6</priority>
+  </url>
+
 </urlset>
