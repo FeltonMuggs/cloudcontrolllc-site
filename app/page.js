@@ -5,6 +5,17 @@ import Lenis from 'lenis';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
+// YouTube ID of the Cloud Control explainer; leave '' to hide the video section.
+const FEATURED_VIDEO_ID = 'ka6YdQFJQoM';
+
+// Same order on every platform: book a call, LinkedIn, YouTube, Facebook.
+const SOCIAL_LINKS = [
+  { label: 'Book a call', href: 'https://calendly.com/everett-cloudcontrolllc/gba-intro-w-everett' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/cloudcontrolllc/' },
+  { label: 'YouTube', href: 'https://www.youtube.com/@CloudControlLLC' },
+  { label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61577496382293' },
+];
+
 /* ---------------- smooth scroll ---------------- */
 function useSmoothScroll() {
   useEffect(() => {
@@ -446,6 +457,7 @@ export default function Home() {
             Building a<br />
             <span className="text-sky-light">Blockchain </span><span className="italic text-wheat-light">Future.</span>
           </h1>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-sky-light/90 md:text-xl [text-shadow:0_2px_24px_rgba(8,26,43,0.65)]">Verifiable infrastructure data &mdash; so public assets can be trusted, funded, and financed.</p>
           <div className="mt-10 flex flex-wrap items-center gap-4">
             <a href="#approach" className="rounded-full border border-sky-light/40 bg-navy-900/30 px-7 py-3.5 text-sm font-semibold text-cream backdrop-blur-sm transition-colors hover:border-wheat hover:text-wheat-light">See how it works</a>
             <a href="/gba-certified/" className="flex items-center gap-2 rounded-full border border-wheat/50 bg-navy-900/30 px-6 py-3.5 text-sm font-semibold text-wheat-light backdrop-blur-sm transition-colors hover:border-wheat hover:text-cream"><span className="h-1.5 w-1.5 rounded-full bg-wheat" />GBA Certified</a>
@@ -467,6 +479,26 @@ export default function Home() {
           </Reveal>
         </div>
       </section>
+      {/* ===== EXPLAINER VIDEO (set FEATURED_VIDEO_ID after the YouTube upload) ===== */}
+      {FEATURED_VIDEO_ID && (
+        <section id="video" className="relative bg-navy px-6 pb-24 md:px-10 md:pb-32">
+          <div className="mx-auto max-w-5xl">
+            <Reveal>
+              <p className="mb-5 text-center font-mono text-xs uppercase tracking-[0.3em] text-wheat">Verified data first &middot; tokenization second</p>
+              <div className="relative aspect-video overflow-hidden rounded-2xl border border-sky-light/20 shadow-2xl shadow-black/40">
+                <iframe
+                  className="absolute inset-0 h-full w-full"
+                  src={`https://www.youtube-nocookie.com/embed/${FEATURED_VIDEO_ID}?rel=0`}
+                  title="Why rural towns lose infrastructure funding (and how verified data fixes it)"
+                  loading="lazy"
+                  allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                />
+              </div>
+            </Reveal>
+          </div>
+        </section>
+      )}
       <Hills from="bg-navy" to="fill-cream" />
 
       {/* ===== ENGAGEMENT MODEL: ASSESS / BUILD / SCALE / REPEAT ===== */}
@@ -768,6 +800,11 @@ export default function Home() {
             <img src="/logo.png" alt="Cloud Control LLC" className="h-10 w-auto" />
             <span className="text-sm text-sky-light/70">Cloud Control LLC &middot; Colonial Beach, VA</span>
           </div>
+          <nav aria-label="Cloud Control LLC on social media" className="flex flex-wrap items-center gap-5 text-sm text-sky-light/70">
+            {SOCIAL_LINKS.map((l) => (
+              <a key={l.href} href={l.href} target="_blank" rel="noopener" className="transition-colors hover:text-wheat-light">{l.label}</a>
+            ))}
+          </nav>
           <p className="text-sm text-sky-light/60">&copy; {new Date().getFullYear()} Cloud Control LLC &mdash; All Rights Reserved.</p>
         </div>
       </footer>
