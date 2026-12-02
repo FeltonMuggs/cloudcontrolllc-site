@@ -105,10 +105,10 @@ const LINKS = [
   { label: 'Contact', href: '#contact' },
 ];
 const PROJECT_LINKS = [
-  { label: 'DNaI', href: '/dnai', text: 'text-field hover:text-field-deep', dot: 'bg-field' },
-  { label: 'Legacy', href: '/legacy', text: 'text-wheat hover:text-wheat-light', dot: 'bg-wheat' },
-  { label: 'Carbon Broker', href: '/broker', text: 'text-sky-light hover:text-cream', dot: 'bg-sky-light' },
-  { label: 'iSawVern', href: '/isawvern', text: 'text-wheat-light hover:text-cream', dot: 'bg-wheat-light' },
+  { label: 'DNaI', href: '/dnai', text: 'text-field hover:text-field-deep', dot: 'bg-field', tag: 'In Development' },
+  { label: 'Legacy', href: '/legacy', text: 'text-wheat hover:text-wheat-light', dot: 'bg-wheat', tag: 'Clark SPP' },
+  { label: 'Carbon Broker', href: '/broker', text: 'text-sky-light hover:text-cream', dot: 'bg-sky-light', tag: 'Testnet Demo' },
+  { label: 'iSawVern', href: '/isawvern', text: 'text-wheat-light hover:text-cream', dot: 'bg-wheat-light', tag: 'Waitlist Open' },
 ];
 function Nav() {
   const [scrolled, setScrolled] = useState(false);
@@ -133,15 +133,29 @@ function Nav() {
           <span className="whitespace-nowrap font-serif text-lg font-semibold text-cream leading-none">Cloud Control <span className="text-sky-light">LLC</span></span>
         </a>
         <nav className="hidden items-center gap-5 whitespace-nowrap lg:flex xl:gap-7">
-          {LINKS.map((l) => (
+          {LINKS.map((l) => l.label === 'Projects' ? (
+            <div key={l.href} className="group relative">
+              <a href={l.href} onClick={(e) => go(e, l.href)} aria-haspopup="true" className="flex items-center gap-1 text-sm font-medium text-sky-light/80 transition-colors hover:text-cream group-hover:text-cream group-focus-within:text-cream">
+                {l.label}
+                <svg viewBox="0 0 20 20" className="h-3.5 w-3.5 transition-transform group-hover:rotate-180 group-focus-within:rotate-180" fill="currentColor" aria-hidden="true">
+                  <path fillRule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clipRule="evenodd" />
+                </svg>
+              </a>
+              <div className="invisible absolute left-1/2 top-full z-50 -translate-x-1/2 pt-4 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                <div role="menu" className="min-w-[15rem] overflow-hidden rounded-2xl border border-white/10 bg-navy-900/95 p-2 shadow-2xl shadow-black/40 backdrop-blur-md">
+                  {PROJECT_LINKS.map((p) => (
+                    <a key={p.href} href={p.href} role="menuitem" className={`flex items-center gap-2.5 rounded-xl px-4 py-2.5 text-sm font-medium transition-colors hover:bg-white/[0.06] ${p.text}`}>
+                      <span className={`h-1.5 w-1.5 flex-none rounded-full ${p.dot}`} />
+                      <span className="flex-1">{p.label}</span>
+                      <span className="text-[10px] font-normal uppercase tracking-widest text-sky-light/50">{p.tag}</span>
+                    </a>
+                  ))}
+                  <a href="#projects" onClick={(e) => go(e, '#projects')} className="mt-1 block border-t border-white/10 px-4 pb-1.5 pt-3 text-xs font-semibold uppercase tracking-[0.2em] text-sky-light/60 transition-colors hover:text-cream">All projects &rarr;</a>
+                </div>
+              </div>
+            </div>
+          ) : (
             <a key={l.href} href={l.href} onClick={(e) => { if (l.href.startsWith('#')) go(e, l.href); }} className="text-sm font-medium text-sky-light/80 transition-colors hover:text-cream">{l.label}</a>
-          ))}
-          <span className="hidden h-4 w-[1px] bg-white/15 min-[1360px]:block" aria-hidden="true" />
-          {PROJECT_LINKS.map((l) => (
-            <a key={l.href} href={l.href} className={`hidden min-[1360px]:flex items-center gap-1.5 text-sm font-medium transition-colors ${l.text}`}>
-              <span className={`h-1.5 w-1.5 rounded-full ${l.dot}`} />
-              {l.label}
-            </a>
           ))}
         </nav>
         <a href="#contact" onClick={(e) => go(e, '#contact')} className="shrink-0 whitespace-nowrap rounded-full bg-wheat px-5 py-2.5 text-sm font-semibold text-navy-900 shadow-lg shadow-wheat/20 transition-transform hover:scale-[1.04] active:scale-95">Start a conversation</a>
@@ -581,6 +595,51 @@ export default function Home() {
                 </p>
                 <div className="mt-8 flex items-center gap-2 text-sm font-semibold text-field transition-colors group-hover:text-field-deep">
                   Explore DNaI
+                  <svg viewBox="0 0 20 20" className="h-4 w-4 transition-transform group-hover:translate-x-1" fill="currentColor" aria-hidden="true">
+                    <path fillRule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clipRule="evenodd" />
+                  </svg>
+                </div>
+              </div>
+            </a>
+          </Reveal>
+          <Reveal y={32}>
+            <a href="/legacy" className="group relative mt-8 flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-white/[0.06] to-transparent transition-colors hover:border-wheat/50 md:flex-row">
+              {/* jobsite-to-ledger visual accent */}
+              <div className="relative flex h-48 w-full flex-none items-center justify-center overflow-hidden bg-gradient-to-br from-navy-900 to-navy md:h-auto md:w-72 md:rounded-l-3xl">
+                <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_70%_at_50%_50%,rgba(214,183,120,0.22),transparent_80%)]" />
+                {/* stylised hard hat over stacked ledger blocks */}
+                <svg viewBox="0 0 100 120" className="h-28 w-auto opacity-85 md:h-36" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="lg1" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#ecc873" />
+                      <stop offset="100%" stopColor="#d8a93f" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M20 46 C20 24 34 12 50 12 C66 12 80 24 80 46 Z" fill="none" stroke="url(#lg1)" strokeWidth="3" strokeLinejoin="round" />
+                  <path d="M44 12 L44 30 M56 12 L56 30" stroke="#ecc873" strokeWidth="2" strokeLinecap="round" />
+                  <line x1="10" y1="48" x2="90" y2="48" stroke="#ecc873" strokeWidth="3.5" strokeLinecap="round" />
+                  {[0, 1, 2].map((i) => (
+                    <rect key={i} x={18 + (i % 2) * 6} y={62 + i * 17} width={58 - (i % 2) * 6} height="12" rx="3" fill="none" stroke="#5a9bd4" strokeWidth="2" strokeOpacity={1 - i * 0.25} />
+                  ))}
+                  <line x1="50" y1="74" x2="50" y2="79" stroke="#5a9bd4" strokeWidth="2" />
+                  <line x1="50" y1="91" x2="50" y2="96" stroke="#5a9bd4" strokeWidth="2" strokeOpacity="0.75" />
+                </svg>
+                <div className="absolute bottom-4 left-4 flex items-center gap-2 rounded-full border border-wheat/50 bg-wheat/15 px-3 py-1.5 text-[10px] font-semibold tracking-widest text-wheat uppercase md:bottom-5 md:left-5">
+                  <span className="h-1.5 w-1.5 rounded-full bg-wheat" style={{ animation: 'pulse 2s cubic-bezier(0.4,0,0.6,1) infinite' }} />
+                  Clark SPP Graduate
+                </div>
+              </div>
+              {/* text */}
+              <div className="flex flex-1 flex-col justify-center p-8 md:p-12">
+                <p className="font-mono text-xs uppercase tracking-[0.25em] text-wheat">Project Legacy</p>
+                <h3 className="font-serif mt-3 text-3xl font-semibold leading-tight text-cream md:text-4xl">
+                  Built in the Field
+                </h3>
+                <p className="mt-4 max-w-xl text-lg leading-relaxed text-sky-light/80">
+                  Before the ledger, the jobsite. Legacy is where Cloud Control&rsquo;s construction heritage lives &mdash; the Clark Construction Strategic Partnership Program training behind every workflow we digitize, and the Subcontractor Playbook we&rsquo;re publishing so smaller firms can compete and win.
+                </p>
+                <div className="mt-8 flex items-center gap-2 text-sm font-semibold text-wheat transition-colors group-hover:text-wheat-light">
+                  Explore Legacy
                   <svg viewBox="0 0 20 20" className="h-4 w-4 transition-transform group-hover:translate-x-1" fill="currentColor" aria-hidden="true">
                     <path fillRule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clipRule="evenodd" />
                   </svg>
