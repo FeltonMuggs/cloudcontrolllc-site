@@ -465,6 +465,24 @@ export default function Home() {
               We convert the physical world into a verifiable <span className="text-sky-light">Golden Thread</span> &mdash; structured, auditable data from concrete to code and dirt to disposition &mdash; so every asset can be trusted, valued, and financed.
             </h2>
           </Reveal>
+          <Reveal y={32}>
+            <div className="mt-14 overflow-hidden rounded-3xl border border-white/10 shadow-2xl shadow-black/40">
+              <div className="relative w-full" style={{ paddingTop: '56.25%' }}>
+                <iframe
+                  src="https://www.youtube-nocookie.com/embed/ka6YdQFJQoM"
+                  title="Why Rural Towns Lose Infrastructure Funding (and How Verified Data Fixes It)"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                  loading="lazy"
+                  className="absolute inset-0 h-full w-full"
+                  style={{ border: 0 }}
+                />
+              </div>
+            </div>
+            <p className="mt-4 font-mono text-xs uppercase tracking-[0.2em] text-sky-light/50">
+              Verified data before tokenization &middot; 6&#8209;minute walkthrough
+            </p>
+          </Reveal>
         </div>
       </section>
       <Hills from="bg-navy" to="fill-cream" />
