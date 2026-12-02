@@ -6,7 +6,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 // YouTube ID of the Cloud Control explainer; leave '' to hide the video section.
-const FEATURED_VIDEO_ID = '';
+const FEATURED_VIDEO_ID = 'ka6YdQFJQoM';
 
 // Same order on every platform: book a call, LinkedIn, YouTube, Facebook.
 const SOCIAL_LINKS = [
