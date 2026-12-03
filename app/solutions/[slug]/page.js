@@ -110,8 +110,9 @@ export function generateStaticParams() {
 
 export const dynamicParams = false;
 
-export function generateMetadata({ params }) {
-  const s = SOLUTIONS[params.slug];
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const s = SOLUTIONS[slug];
   if (!s) return {};
   return {
     title: `${s.title} — Cloud Control LLC`,
@@ -133,10 +134,11 @@ function Header() {
   );
 }
 
-export default function SolutionPage({ params }) {
-  const s = SOLUTIONS[params.slug];
+export default async function SolutionPage({ params }) {
+  const { slug } = await params;
+  const s = SOLUTIONS[slug];
   if (!s) return null;
-  const others = ORDER.filter((x) => x !== params.slug);
+  const others = ORDER.filter((x) => x !== slug);
 
   return (
     <main className="relative min-h-screen bg-navy-deep text-cream">
@@ -147,7 +149,7 @@ export default function SolutionPage({ params }) {
         <div className="pointer-events-none absolute inset-x-0 top-0 h-2/3 bg-[radial-gradient(70%_60%_at_30%_0%,rgba(90,155,212,0.18),transparent_72%)]" />
         <div className="relative mx-auto max-w-5xl">
           <p className="mb-4 font-mono text-xs uppercase tracking-[0.3em] text-wheat">{s.eyebrow}</p>
-          <h1 className="font-serif text-[10vw] font-semibold leading-[1.0] tracking-tight text-cream sm:text-6xl md:text-7xl">{s.title}</h1>
+          <h1 className="font-serif text-[10vw] font-semibold leading-none tracking-tight text-cream sm:text-6xl md:text-7xl">{s.title}</h1>
           <p className="mt-6 max-w-2xl text-xl leading-relaxed text-sky-light">{s.tagline}</p>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-sky-light/80">{s.intro}</p>
           <div className="mt-9 flex flex-wrap items-center gap-4">
@@ -180,7 +182,7 @@ export default function SolutionPage({ params }) {
           <p className="mt-4 max-w-2xl leading-relaxed text-sky-light/70">A snapshot of organizations deploying this capability today &mdash; the kind of verifiable infrastructure Cloud Control brings to construction, infrastructure, and real-world assets. Select any to visit the solution.</p>
           <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {s.featured.map((f) => (
-              <a key={f.company} href={f.url} target="_blank" rel="noopener noreferrer" className="group/card flex flex-col rounded-2xl border border-white/10 bg-gradient-to-br from-white/[0.07] to-transparent p-7 transition-all duration-300 hover:-translate-y-1 hover:border-wheat/40 hover:shadow-2xl hover:shadow-sky/10">
+              <a key={f.company} href={f.url} target="_blank" rel="noopener noreferrer" className="group/card flex flex-col rounded-2xl border border-white/10 bg-linear-to-br from-white/[0.07] to-transparent p-7 transition-all duration-300 hover:-translate-y-1 hover:border-wheat/40 hover:shadow-2xl hover:shadow-sky/10">
                 <span className="mb-4 w-fit rounded-full border border-sky/30 bg-navy-900/40 px-3 py-1 text-[11px] font-medium uppercase tracking-wide text-sky-light/80">{f.sector}</span>
                 <h3 className="text-lg font-semibold text-cream">{f.name}</h3>
                 <p className="mt-1 text-sm font-medium text-wheat-light">{f.company}</p>

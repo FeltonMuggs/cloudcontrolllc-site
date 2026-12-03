@@ -120,7 +120,7 @@ function LeadForm() {
     );
   }
 
-  const inputCls = 'w-full rounded-xl border border-white/12 bg-navy-deep/60 px-4 py-3 text-cream placeholder-sky-light/40 outline-none transition-colors focus:border-wheat/60';
+  const inputCls = 'w-full rounded-xl border border-white/12 bg-navy-deep/60 px-4 py-3 text-cream placeholder-sky-light/40 outline-hidden transition-colors focus:border-wheat/60';
   const labelCls = 'mb-1.5 block text-xs font-medium uppercase tracking-wide text-sky-light/70';
 
   return (
@@ -193,7 +193,7 @@ export default function ReadinessPage() {
         <div className="pointer-events-none absolute inset-x-0 top-0 h-2/3 bg-[radial-gradient(70%_60%_at_30%_0%,rgba(90,155,212,0.18),transparent_72%)]" />
         <div className="relative mx-auto max-w-5xl">
           <p className="mb-4 font-mono text-xs uppercase tracking-[0.3em] text-wheat">Government Blockchain Association &middot; Blockchain Maturity Model</p>
-          <h1 className="font-serif text-[10vw] font-semibold leading-[1.0] tracking-tight text-cream sm:text-6xl md:text-7xl">Government-recognized blockchain readiness.</h1>
+          <h1 className="font-serif text-[10vw] font-semibold leading-none tracking-tight text-cream sm:text-6xl md:text-7xl">Government-recognized blockchain readiness.</h1>
           <p className="mt-6 max-w-2xl text-xl leading-relaxed text-sky-light">The BMM is the global standard for the trustworthiness of blockchain solutions &mdash; a credible benchmark for security, performance, governance, and transparency, and a roadmap for continuous improvement.</p>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-sky-light/80">Cloud Control guides public- and private-sector teams from cultural alignment through certified readiness &mdash; assess, build, scale, repeat.</p>
           <div className="mt-9 flex flex-wrap items-center gap-4">
@@ -210,7 +210,7 @@ export default function ReadinessPage() {
           <h2 className="font-serif max-w-3xl text-3xl font-medium leading-[1.1] text-cream md:text-4xl">Lead with culture. Certify with the model.</h2>
           <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2">
             {PATHWAYS.map((p) => (
-              <div key={p.title} className="rounded-2xl border border-white/10 bg-gradient-to-br from-white/[0.07] to-transparent p-8">
+              <div key={p.title} className="rounded-2xl border border-white/10 bg-linear-to-br from-white/[0.07] to-transparent p-8">
                 <p className="font-mono text-xs uppercase tracking-[0.2em] text-wheat/90">{p.tag}</p>
                 <h3 className="mt-2 text-xl font-semibold text-cream md:text-2xl">{p.title}</h3>
                 <p className="mt-3 leading-relaxed text-sky-light/80">{p.body}</p>

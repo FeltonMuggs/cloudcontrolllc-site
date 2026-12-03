@@ -70,7 +70,7 @@ function Reveal({ children, className = '', stagger = false, y = 46 }) {
 /* ---------------- organic hill divider ---------------- */
 function Hills({ from, to, flip = false }) {
   return (
-    <div className={`relative ${from} leading-[0]`} aria-hidden="true">
+    <div className={`relative ${from} leading-0`} aria-hidden="true">
       <svg viewBox="0 0 1440 120" preserveAspectRatio="none" className={`block w-full h-[70px] md:h-[110px] ${flip ? 'rotate-180' : ''}`}>
         <path d="M0,64 C240,110 480,20 720,48 C960,76 1200,118 1440,72 L1440,120 L0,120 Z" className={to} />
       </svg>
@@ -92,7 +92,7 @@ function AffiliationLogo({ src, label, href }) {
       target="_blank"
       rel="noopener noreferrer"
       title={label}
-      className={`inline-flex items-center rounded-lg px-4 py-2.5 shadow-sm transition-transform hover:scale-[1.03] ${ok ? 'bg-white ring-1 ring-black/5 hover:shadow-md' : 'border border-white/15 bg-white/[0.06] hover:border-white/30'}`}
+      className={`inline-flex items-center rounded-lg px-4 py-2.5 shadow-xs transition-transform hover:scale-[1.03] ${ok ? 'bg-white ring-1 ring-black/5 hover:shadow-md' : 'border border-white/15 bg-white/6 hover:border-white/30'}`}
     >
       <img
         ref={ref}
@@ -154,9 +154,9 @@ function Nav() {
                 </svg>
               </a>
               <div className="invisible absolute left-1/2 top-full z-50 -translate-x-1/2 pt-4 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-                <div role="menu" className="min-w-[15rem] overflow-hidden rounded-2xl border border-white/10 bg-navy-900/95 p-2 shadow-2xl shadow-black/40 backdrop-blur-md">
+                <div role="menu" className="min-w-60 overflow-hidden rounded-2xl border border-white/10 bg-navy-900/95 p-2 shadow-2xl shadow-black/40 backdrop-blur-md">
                   {PROJECT_LINKS.map((p) => (
-                    <a key={p.href} href={p.href} role="menuitem" className={`flex items-center gap-2.5 rounded-xl px-4 py-2.5 text-sm font-medium transition-colors hover:bg-white/[0.06] ${p.text}`}>
+                    <a key={p.href} href={p.href} role="menuitem" className={`flex items-center gap-2.5 rounded-xl px-4 py-2.5 text-sm font-medium transition-colors hover:bg-white/6 ${p.text}`}>
                       <span className={`h-1.5 w-1.5 flex-none rounded-full ${p.dot}`} />
                       <span className="flex-1">{p.label}</span>
                       <span className="text-[10px] font-normal uppercase tracking-widest text-sky-light/50">{p.tag}</span>
@@ -451,8 +451,8 @@ export default function Home() {
       <section className="relative h-[360vh] bg-navy-deep">
         <div className="sticky top-0 h-screen overflow-hidden">
         <HeroScene />
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-2/3 bg-[radial-gradient(75%_55%_at_50%_0%,rgba(90,155,212,0.16),transparent_72%)] z-[1]" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-navy-deep/70 via-navy-deep/25 to-transparent z-[1]" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-2/3 bg-[radial-gradient(75%_55%_at_50%_0%,rgba(90,155,212,0.16),transparent_72%)] z-1" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-navy-deep/70 via-navy-deep/25 to-transparent z-1" />
         <div id="hero-copy" className="relative z-10 mx-auto flex h-screen max-w-8xl flex-col justify-center px-6 md:px-10">
           <h1 className="font-serif max-w-5xl text-[12.5vw] font-semibold leading-[0.95] tracking-tight text-cream sm:text-[9vw] md:text-[6.6vw] [text-shadow:0_2px_40px_rgba(8,26,43,0.65)]">
             Building a<br />
@@ -460,9 +460,9 @@ export default function Home() {
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-sky-light/90 md:text-xl [text-shadow:0_2px_24px_rgba(8,26,43,0.65)]">Verifiable infrastructure data &mdash; so public assets can be trusted, funded, and financed.</p>
           <div className="mt-10 flex flex-wrap items-center gap-4">
-            <a href="#approach" className="rounded-full border border-sky-light/40 bg-navy-900/30 px-7 py-3.5 text-sm font-semibold text-cream backdrop-blur-sm transition-colors hover:border-wheat hover:text-wheat-light">See how it works</a>
-            <a href="/gba-certified/" className="flex items-center gap-2 rounded-full border border-wheat/50 bg-navy-900/30 px-6 py-3.5 text-sm font-semibold text-wheat-light backdrop-blur-sm transition-colors hover:border-wheat hover:text-cream"><span className="h-1.5 w-1.5 rounded-full bg-wheat" />GBA Certified</a>
-            <a href="/legacy/" className="flex items-center gap-2 rounded-full border border-wheat/50 bg-navy-900/30 px-6 py-3.5 text-sm font-semibold text-wheat-light backdrop-blur-sm transition-colors hover:border-wheat hover:text-cream"><span className="h-1.5 w-1.5 rounded-full bg-sky-light" />Project Legacy</a>
+            <a href="#approach" className="rounded-full border border-sky-light/40 bg-navy-900/30 px-7 py-3.5 text-sm font-semibold text-cream backdrop-blur-xs transition-colors hover:border-wheat hover:text-wheat-light">See how it works</a>
+            <a href="/gba-certified/" className="flex items-center gap-2 rounded-full border border-wheat/50 bg-navy-900/30 px-6 py-3.5 text-sm font-semibold text-wheat-light backdrop-blur-xs transition-colors hover:border-wheat hover:text-cream"><span className="h-1.5 w-1.5 rounded-full bg-wheat" />GBA Certified</a>
+            <a href="/legacy/" className="flex items-center gap-2 rounded-full border border-wheat/50 bg-navy-900/30 px-6 py-3.5 text-sm font-semibold text-wheat-light backdrop-blur-xs transition-colors hover:border-wheat hover:text-cream"><span className="h-1.5 w-1.5 rounded-full bg-sky-light" />Project Legacy</a>
           </div>
         </div>
         <div className="pointer-events-none absolute bottom-7 left-1/2 z-10 -translate-x-1/2 text-[11px] uppercase tracking-[0.3em] text-sky-light/60">Scroll to explore</div>
@@ -511,7 +511,7 @@ export default function Home() {
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-soft">We lead with culture, not code &mdash; embedding your team in the GBA Working Group Alliance before we build, then scaling through the public-sector opportunities most ready to adopt.</p>
           </Reveal>
           <div className="relative mt-16">
-            <div className="absolute left-[27px] top-2 bottom-2 w-[2px] bg-gradient-to-b from-wheat via-wheat/60 to-field md:left-[31px]" aria-hidden="true" />
+            <div className="absolute left-[27px] top-2 bottom-2 w-[2px] bg-linear-to-b from-wheat via-wheat/60 to-field md:left-[31px]" aria-hidden="true" />
             <Reveal stagger className="space-y-8">
               {JOURNEY.map((s) => (
                 <div key={s.k} className="relative flex gap-6 md:gap-8">
@@ -541,8 +541,8 @@ export default function Home() {
           </Reveal>
           <Reveal stagger className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2">
             {CAPABILITIES.map((c) => (
-              <a key={c.t} href={`/solutions/${c.slug}/`} className="group block rounded-2xl border border-white/10 bg-gradient-to-br from-white/[0.07] to-transparent p-8 transition-all duration-300 hover:-translate-y-1 hover:border-wheat/40 hover:shadow-2xl hover:shadow-sky/10 md:p-9">
-                <div className="mb-5 h-11 w-11 rounded-xl bg-gradient-to-br from-sky to-field-deep shadow-lg shadow-sky/30 transition-transform duration-300 group-hover:scale-110" />
+              <a key={c.t} href={`/solutions/${c.slug}/`} className="group block rounded-2xl border border-white/10 bg-linear-to-br from-white/[0.07] to-transparent p-8 transition-all duration-300 hover:-translate-y-1 hover:border-wheat/40 hover:shadow-2xl hover:shadow-sky/10 md:p-9">
+                <div className="mb-5 h-11 w-11 rounded-xl bg-linear-to-br from-sky to-field-deep shadow-lg shadow-sky/30 transition-transform duration-300 group-hover:scale-110" />
                 <h3 className="text-xl font-semibold text-cream md:text-2xl">{c.t}</h3>
                 <p className="mt-3 leading-relaxed text-sky-light/75">{c.b}</p>
                 <span className="mt-5 inline-block text-sm font-semibold text-wheat-light transition-transform group-hover:translate-x-1">Explore solutions &rarr;</span>
@@ -587,9 +587,9 @@ export default function Home() {
             </p>
           </Reveal>
           <Reveal y={32}>
-            <a href="/dnai" className="group relative mt-14 flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-white/[0.06] to-transparent transition-colors hover:border-field/50 md:flex-row">
+            <a href="/dnai" className="group relative mt-14 flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-linear-to-br from-white/6 to-transparent transition-colors hover:border-field/50 md:flex-row">
               {/* DNA visual accent */}
-              <div className="relative flex h-48 w-full flex-none items-center justify-center overflow-hidden bg-gradient-to-br from-navy-900 to-navy md:h-auto md:w-72 md:rounded-l-3xl">
+              <div className="relative flex h-48 w-full flex-none items-center justify-center overflow-hidden bg-linear-to-br from-navy-900 to-navy md:h-auto md:w-72 md:rounded-l-3xl">
                 <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_70%_at_50%_50%,rgba(94,160,73,0.22),transparent_80%)]" />
                 {/* stylised double helix glyph */}
                 <svg viewBox="0 0 80 120" className="h-28 w-auto opacity-80 md:h-36" aria-hidden="true">
@@ -636,9 +636,9 @@ export default function Home() {
             </a>
           </Reveal>
           <Reveal y={32}>
-            <a href="/legacy" className="group relative mt-8 flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-white/[0.06] to-transparent transition-colors hover:border-wheat/50 md:flex-row">
+            <a href="/legacy" className="group relative mt-8 flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-linear-to-br from-white/6 to-transparent transition-colors hover:border-wheat/50 md:flex-row">
               {/* jobsite-to-ledger visual accent */}
-              <div className="relative flex h-48 w-full flex-none items-center justify-center overflow-hidden bg-gradient-to-br from-navy-900 to-navy md:h-auto md:w-72 md:rounded-l-3xl">
+              <div className="relative flex h-48 w-full flex-none items-center justify-center overflow-hidden bg-linear-to-br from-navy-900 to-navy md:h-auto md:w-72 md:rounded-l-3xl">
                 <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_70%_at_50%_50%,rgba(214,183,120,0.22),transparent_80%)]" />
                 {/* stylised hard hat over stacked ledger blocks */}
                 <svg viewBox="0 0 100 120" className="h-28 w-auto opacity-85 md:h-36" aria-hidden="true">
@@ -681,9 +681,9 @@ export default function Home() {
             </a>
           </Reveal>
           <Reveal y={32}>
-            <a href="/broker" className="group relative mt-8 flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-white/[0.06] to-transparent transition-colors hover:border-sky-light/50 md:flex-row">
+            <a href="/broker" className="group relative mt-8 flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-linear-to-br from-white/6 to-transparent transition-colors hover:border-sky-light/50 md:flex-row">
               {/* land-parcel visual accent */}
-              <div className="relative flex h-48 w-full flex-none items-center justify-center overflow-hidden bg-gradient-to-br from-navy-900 to-navy md:h-auto md:w-72 md:rounded-l-3xl">
+              <div className="relative flex h-48 w-full flex-none items-center justify-center overflow-hidden bg-linear-to-br from-navy-900 to-navy md:h-auto md:w-72 md:rounded-l-3xl">
                 <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_70%_at_50%_50%,rgba(90,155,212,0.22),transparent_80%)]" />
                 {/* stylised land parcels + leaf glyph */}
                 <svg viewBox="0 0 100 120" className="h-28 w-auto opacity-80 md:h-36" aria-hidden="true">
@@ -723,9 +723,9 @@ export default function Home() {
             </a>
           </Reveal>
           <Reveal y={32}>
-            <a href="/isawvern" className="group relative mt-8 flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-white/[0.06] to-transparent transition-colors hover:border-wheat-light/50 md:flex-row">
+            <a href="/isawvern" className="group relative mt-8 flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-linear-to-br from-white/6 to-transparent transition-colors hover:border-wheat-light/50 md:flex-row">
               {/* scales-of-justice + ledger visual accent */}
-              <div className="relative flex h-48 w-full flex-none items-center justify-center overflow-hidden bg-gradient-to-br from-navy-900 to-navy md:h-auto md:w-72 md:rounded-l-3xl">
+              <div className="relative flex h-48 w-full flex-none items-center justify-center overflow-hidden bg-linear-to-br from-navy-900 to-navy md:h-auto md:w-72 md:rounded-l-3xl">
                 <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_70%_at_50%_50%,rgba(216,169,63,0.22),transparent_80%)]" />
                 <svg viewBox="0 0 100 120" className="h-28 w-auto opacity-85 md:h-36" aria-hidden="true">
                   <defs>

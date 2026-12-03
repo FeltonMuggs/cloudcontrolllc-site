@@ -152,8 +152,8 @@ export default function ProofOfWorthPressPage() {
 
       {/* ---------- hero: the first title ---------- */}
       <section className="relative overflow-hidden px-6 pb-24 pt-32 md:px-10 md:pb-32 md:pt-40">
-        <div className="pointer-events-none absolute -right-40 top-10 h-[36rem] w-[36rem] rounded-full bg-wheat/10 blur-3xl" aria-hidden="true" />
-        <div className="pointer-events-none absolute -left-40 bottom-0 h-[30rem] w-[30rem] rounded-full bg-sky/10 blur-3xl" aria-hidden="true" />
+        <div className="pointer-events-none absolute -right-40 top-10 h-144 w-xl rounded-full bg-wheat/10 blur-3xl" aria-hidden="true" />
+        <div className="pointer-events-none absolute -left-40 bottom-0 h-120 w-120 rounded-full bg-sky/10 blur-3xl" aria-hidden="true" />
         <div className="relative mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.25em] text-wheat">Proof of Worth Press &middot; First title</p>
@@ -198,10 +198,10 @@ export default function ProofOfWorthPressPage() {
           <div className="mx-auto w-full max-w-sm lg:max-w-none">
             <a href={AMAZON_KINDLE} target="_blank" rel="noopener noreferrer" className="group block" title="Pre-order on Amazon Kindle">
               {/* 3D book: hover (or keyboard focus) turns it over to show the back cover */}
-              <div className="relative [perspective:1800px]">
-                <div className="relative [transform-style:preserve-3d] transition-transform duration-[1100ms] ease-[cubic-bezier(0.22,0.8,0.25,1)] motion-reduce:duration-0 [transform:rotateY(-14deg)_rotateX(2deg)] group-hover:[transform:rotateY(-180deg)_rotateX(0deg)_scale(1.02)] group-focus-visible:[transform:rotateY(-180deg)_rotateX(0deg)_scale(1.02)]">
+              <div className="relative perspective-[1800px]">
+                <div className="relative transform-3d transition-transform duration-1100 ease-[cubic-bezier(0.22,0.8,0.25,1)] motion-reduce:duration-0 transform-[rotateY(-14deg)_rotateX(2deg)] group-hover:transform-[rotateY(-180deg)_rotateX(0deg)_scale(1.02)] group-focus-visible:transform-[rotateY(-180deg)_rotateX(0deg)_scale(1.02)]">
                   {/* front cover */}
-                  <div className="relative [backface-visibility:hidden] [transform:translateZ(11px)]">
+                  <div className="relative backface-hidden transform-[translateZ(11px)]">
                     <img
                       src="/pow/cocaine-and-blockchain-cover.webp"
                       alt="Cover of Cocaine and Blockchain by Felton Muggs: glowing gold and blue hexagonal circuit lines around the title"
@@ -209,10 +209,10 @@ export default function ProofOfWorthPressPage() {
                       height="961"
                       className="block w-full rounded-r-md rounded-l-sm shadow-[0_40px_80px_-20px_rgba(0,0,0,0.8)] ring-1 ring-white/10"
                     />
-                    <div className="pointer-events-none absolute inset-y-0 left-0 w-3 rounded-l-sm bg-gradient-to-r from-black/50 to-transparent" aria-hidden="true" />
+                    <div className="pointer-events-none absolute inset-y-0 left-0 w-3 rounded-l-sm bg-linear-to-r from-black/50 to-transparent" aria-hidden="true" />
                   </div>
                   {/* back cover */}
-                  <div className="absolute inset-0 [backface-visibility:hidden] [transform:rotateY(180deg)_translateZ(11px)]">
+                  <div className="absolute inset-0 backface-hidden transform-[rotateY(180deg)_translateZ(11px)]">
                     <img
                       src="/pow/cocaine-and-blockchain-back.webp"
                       alt="Back cover of Cocaine and Blockchain: The Felton Muggs Story, a digital persona's evolution, with support for BlockAide Union Foundation at blockaide.org"
@@ -221,12 +221,12 @@ export default function ProofOfWorthPressPage() {
                       loading="lazy"
                       className="block h-full w-full rounded-l-md rounded-r-sm shadow-[0_40px_80px_-20px_rgba(0,0,0,0.8)] ring-1 ring-white/10"
                     />
-                    <div className="pointer-events-none absolute inset-y-0 right-0 w-3 rounded-r-sm bg-gradient-to-l from-black/50 to-transparent" aria-hidden="true" />
+                    <div className="pointer-events-none absolute inset-y-0 right-0 w-3 rounded-r-sm bg-linear-to-l from-black/50 to-transparent" aria-hidden="true" />
                   </div>
                   {/* spine (left edge) */}
-                  <div className="absolute inset-y-0 -left-[11px] w-[22px] bg-gradient-to-r from-[#0b1322] via-[#1c2a44] to-[#0b1322] [transform:rotateY(-90deg)]" aria-hidden="true" />
+                  <div className="absolute inset-y-0 left-[-11px] w-[22px] bg-linear-to-r from-[#0b1322] via-[#1c2a44] to-[#0b1322] transform-[rotateY(-90deg)]" aria-hidden="true" />
                   {/* page block (right edge) */}
-                  <div className="absolute inset-y-[3px] -right-[11px] w-[22px] bg-[repeating-linear-gradient(90deg,#efe6d2_0px,#efe6d2_1px,#d9cdb3_1px,#d9cdb3_2px)] [transform:rotateY(90deg)]" aria-hidden="true" />
+                  <div className="absolute inset-y-[3px] right-[-11px] w-[22px] bg-[repeating-linear-gradient(90deg,#efe6d2_0px,#efe6d2_1px,#d9cdb3_1px,#d9cdb3_2px)] transform-[rotateY(90deg)]" aria-hidden="true" />
                 </div>
               </div>
               <p className="mt-5 hidden text-center font-mono text-[11px] uppercase tracking-[0.25em] text-sky-light/50 [@media(hover:hover)]:block">
@@ -354,7 +354,7 @@ export default function ProofOfWorthPressPage() {
             <ul className="mt-8 divide-y divide-white/10 rounded-2xl border border-white/10 bg-navy/60">
               {SOCIALS.map((s) => (
                 <li key={s.label}>
-                  <a href={s.href} target="_blank" rel="noopener noreferrer" className="group flex items-center justify-between px-5 py-4 transition-colors hover:bg-white/[0.03]">
+                  <a href={s.href} target="_blank" rel="noopener noreferrer" className="group flex items-center justify-between px-5 py-4 transition-colors hover:bg-white/3">
                     <span className="font-semibold text-cream">{s.label}</span>
                     <span className="text-sm text-sky-light/70 transition-colors group-hover:text-wheat-light">{s.handle} &rarr;</span>
                   </a>
