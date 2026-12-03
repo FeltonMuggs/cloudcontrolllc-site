@@ -120,6 +120,7 @@ const PROJECT_LINKS = [
   { label: 'Legacy', href: '/legacy', text: 'text-wheat hover:text-wheat-light', dot: 'bg-wheat', tag: 'Clark SPP' },
   { label: 'Carbon Broker', href: '/broker', text: 'text-sky-light hover:text-cream', dot: 'bg-sky-light', tag: 'Testnet Demo' },
   { label: 'iSawVern', href: '/isawvern', text: 'text-wheat-light hover:text-cream', dot: 'bg-wheat-light', tag: 'Waitlist Open' },
+  { label: 'Robotic Wall Printing', href: '/robotic-wall-printing', text: 'text-sky-light hover:text-cream', dot: 'bg-wheat', tag: 'New Video' },
 ];
 function Nav() {
   const [scrolled, setScrolled] = useState(false);
