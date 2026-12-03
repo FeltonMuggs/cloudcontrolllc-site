@@ -769,6 +769,40 @@ export default function Home() {
               </div>
             </a>
           </Reveal>
+          <Reveal y={32}>
+            <a href="/robotic-wall-printing" className="group relative mt-8 flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-linear-to-br from-white/6 to-transparent transition-colors hover:border-wheat/50 md:flex-row">
+              {/* video poster visual accent */}
+              <div className="relative h-48 w-full flex-none overflow-hidden bg-navy-900 md:h-auto md:w-72 md:rounded-l-3xl">
+                <img
+                  src="/media/CloudControl_RoboticWallPrinting_Hero_poster.jpg"
+                  alt=""
+                  loading="lazy"
+                  className="absolute inset-0 h-full w-full object-cover opacity-80 transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-navy-900/80 via-navy-900/20 to-transparent" />
+                <div className="absolute bottom-4 left-4 flex items-center gap-2 rounded-full border border-wheat/50 bg-wheat/15 px-3 py-1.5 text-[10px] font-semibold tracking-widest text-wheat uppercase md:bottom-5 md:left-5">
+                  <span className="h-1.5 w-1.5 rounded-full bg-wheat" style={{ animation: 'pulse 2s cubic-bezier(0.4,0,0.6,1) infinite' }} />
+                  New Video
+                </div>
+              </div>
+              {/* text */}
+              <div className="flex flex-1 flex-col justify-center p-8 md:p-12">
+                <p className="font-mono text-xs uppercase tracking-[0.25em] text-wheat">Construction Robotics</p>
+                <h3 className="font-serif mt-3 text-3xl font-semibold leading-tight text-cream md:text-4xl">
+                  Robotic Wall Printing
+                </h3>
+                <p className="mt-4 max-w-xl text-lg leading-relaxed text-sky-light/80">
+                  Robots that paint walls &mdash; vertical printers, robotic arms and spray drones for murals, signage and multi-story exteriors. A playbook for local owner-operators: the equipment, the jobs, and the funding paths to the first machine.
+                </p>
+                <div className="mt-8 flex items-center gap-2 text-sm font-semibold text-wheat transition-colors group-hover:text-cream">
+                  Watch the overview
+                  <svg viewBox="0 0 20 20" className="h-4 w-4 transition-transform group-hover:translate-x-1" fill="currentColor" aria-hidden="true">
+                    <path fillRule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clipRule="evenodd" />
+                  </svg>
+                </div>
+              </div>
+            </a>
+          </Reveal>
         </div>
       </section>
       <Hills from="bg-navy-deep" to="fill-navy-900" />
