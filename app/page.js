@@ -589,30 +589,15 @@ export default function Home() {
           <Reveal y={32}>
             <a href="/dnai" className="group relative mt-14 flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-linear-to-br from-white/6 to-transparent transition-colors hover:border-field/50 md:flex-row">
               {/* DNA visual accent */}
-              <div className="relative flex h-48 w-full flex-none items-center justify-center overflow-hidden bg-linear-to-br from-navy-900 to-navy md:h-auto md:w-72 md:rounded-l-3xl">
-                <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_70%_at_50%_50%,rgba(94,160,73,0.22),transparent_80%)]" />
-                {/* stylised double helix glyph */}
-                <svg viewBox="0 0 80 120" className="h-28 w-auto opacity-80 md:h-36" aria-hidden="true">
-                  <defs>
-                    <linearGradient id="s1" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#5a9bd4" />
-                      <stop offset="100%" stopColor="#d8a93f" />
-                    </linearGradient>
-                    <linearGradient id="s2" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#d8a93f" />
-                      <stop offset="100%" stopColor="#5a9bd4" />
-                    </linearGradient>
-                  </defs>
-                  {/* strand 1 */}
-                  <path d="M40,0 C60,15 20,30 40,45 C60,60 20,75 40,90 C60,105 20,118 40,120" fill="none" stroke="url(#s1)" strokeWidth="3" strokeLinecap="round" />
-                  {/* strand 2 */}
-                  <path d="M40,0 C20,15 60,30 40,45 C20,60 60,75 40,90 C20,105 60,118 40,120" fill="none" stroke="url(#s2)" strokeWidth="3" strokeLinecap="round" />
-                  {/* rungs */}
-                  {[11, 22.5, 34, 45, 56.5, 68, 79.5, 91, 108].map((y, i) => (
-                    <line key={i} x1="22" y1={y} x2="58" y2={y} stroke="#5ea049" strokeWidth="1.8" strokeOpacity="0.7" />
-                  ))}
-                </svg>
-                <div className="absolute bottom-4 left-4 flex items-center gap-2 rounded-full border border-field/50 bg-field/15 px-3 py-1.5 text-[10px] font-semibold tracking-widest text-field uppercase md:bottom-5 md:left-5">
+              <div className="relative h-48 w-full flex-none overflow-hidden bg-navy-900 md:h-auto md:w-72 md:rounded-l-3xl">
+                  <img
+                    src="/media/CloudControl_DNaI_Card_poster.jpg"
+                    alt=""
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full object-cover opacity-80 transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-navy-900/80 via-navy-900/20 to-transparent" />
+                  <div className="absolute bottom-4 left-4 flex items-center gap-2 rounded-full border border-field/50 bg-field/15 px-3 py-1.5 text-[10px] font-semibold tracking-widest text-field uppercase md:bottom-5 md:left-5">
                   <span className="h-1.5 w-1.5 rounded-full bg-field" style={{ animation: 'pulse 2s cubic-bezier(0.4,0,0.6,1) infinite' }} />
                   In Development
                 </div>
@@ -638,26 +623,15 @@ export default function Home() {
           <Reveal y={32}>
             <a href="/legacy" className="group relative mt-8 flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-linear-to-br from-white/6 to-transparent transition-colors hover:border-wheat/50 md:flex-row">
               {/* jobsite-to-ledger visual accent */}
-              <div className="relative flex h-48 w-full flex-none items-center justify-center overflow-hidden bg-linear-to-br from-navy-900 to-navy md:h-auto md:w-72 md:rounded-l-3xl">
-                <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_70%_at_50%_50%,rgba(214,183,120,0.22),transparent_80%)]" />
-                {/* stylised hard hat over stacked ledger blocks */}
-                <svg viewBox="0 0 100 120" className="h-28 w-auto opacity-85 md:h-36" aria-hidden="true">
-                  <defs>
-                    <linearGradient id="lg1" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#ecc873" />
-                      <stop offset="100%" stopColor="#d8a93f" />
-                    </linearGradient>
-                  </defs>
-                  <path d="M20 46 C20 24 34 12 50 12 C66 12 80 24 80 46 Z" fill="none" stroke="url(#lg1)" strokeWidth="3" strokeLinejoin="round" />
-                  <path d="M44 12 L44 30 M56 12 L56 30" stroke="#ecc873" strokeWidth="2" strokeLinecap="round" />
-                  <line x1="10" y1="48" x2="90" y2="48" stroke="#ecc873" strokeWidth="3.5" strokeLinecap="round" />
-                  {[0, 1, 2].map((i) => (
-                    <rect key={i} x={18 + (i % 2) * 6} y={62 + i * 17} width={58 - (i % 2) * 6} height="12" rx="3" fill="none" stroke="#5a9bd4" strokeWidth="2" strokeOpacity={1 - i * 0.25} />
-                  ))}
-                  <line x1="50" y1="74" x2="50" y2="79" stroke="#5a9bd4" strokeWidth="2" />
-                  <line x1="50" y1="91" x2="50" y2="96" stroke="#5a9bd4" strokeWidth="2" strokeOpacity="0.75" />
-                </svg>
-                <div className="absolute bottom-4 left-4 flex items-center gap-2 rounded-full border border-wheat/50 bg-wheat/15 px-3 py-1.5 text-[10px] font-semibold tracking-widest text-wheat uppercase md:bottom-5 md:left-5">
+              <div className="relative h-48 w-full flex-none overflow-hidden bg-navy-900 md:h-auto md:w-72 md:rounded-l-3xl">
+                  <img
+                    src="/media/CloudControl_Legacy_Card_poster.jpg"
+                    alt=""
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full object-cover opacity-80 transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-navy-900/80 via-navy-900/20 to-transparent" />
+                  <div className="absolute bottom-4 left-4 flex items-center gap-2 rounded-full border border-wheat/50 bg-wheat/15 px-3 py-1.5 text-[10px] font-semibold tracking-widest text-wheat uppercase md:bottom-5 md:left-5">
                   <span className="h-1.5 w-1.5 rounded-full bg-wheat" style={{ animation: 'pulse 2s cubic-bezier(0.4,0,0.6,1) infinite' }} />
                   Clark SPP Graduate
                 </div>
@@ -683,23 +657,15 @@ export default function Home() {
           <Reveal y={32}>
             <a href="/broker" className="group relative mt-8 flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-linear-to-br from-white/6 to-transparent transition-colors hover:border-sky-light/50 md:flex-row">
               {/* land-parcel visual accent */}
-              <div className="relative flex h-48 w-full flex-none items-center justify-center overflow-hidden bg-linear-to-br from-navy-900 to-navy md:h-auto md:w-72 md:rounded-l-3xl">
-                <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_70%_at_50%_50%,rgba(90,155,212,0.22),transparent_80%)]" />
-                {/* stylised land parcels + leaf glyph */}
-                <svg viewBox="0 0 100 120" className="h-28 w-auto opacity-80 md:h-36" aria-hidden="true">
-                  <defs>
-                    <linearGradient id="sw1" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stopColor="#5a9bd4" />
-                      <stop offset="100%" stopColor="#5ea049" />
-                    </linearGradient>
-                  </defs>
-                  <rect x="8" y="52" width="36" height="28" rx="4" fill="none" stroke="url(#sw1)" strokeWidth="2.5" />
-                  <rect x="50" y="40" width="42" height="40" rx="4" fill="none" stroke="url(#sw1)" strokeWidth="2.5" strokeOpacity="0.7" />
-                  <rect x="22" y="86" width="56" height="26" rx="4" fill="none" stroke="url(#sw1)" strokeWidth="2.5" strokeOpacity="0.5" />
-                  <path d="M50 34 C50 16 62 8 76 6 C76 24 66 32 50 34 Z" fill="#5ea049" fillOpacity="0.85" />
-                  <path d="M50 34 C54 24 60 16 70 11" fill="none" stroke="#0a1220" strokeWidth="1.6" strokeLinecap="round" />
-                </svg>
-                <div className="absolute bottom-4 left-4 flex items-center gap-2 rounded-full border border-sky-light/50 bg-sky-light/15 px-3 py-1.5 text-[10px] font-semibold tracking-widest text-sky-light uppercase md:bottom-5 md:left-5">
+              <div className="relative h-48 w-full flex-none overflow-hidden bg-navy-900 md:h-auto md:w-72 md:rounded-l-3xl">
+                  <img
+                    src="/media/CloudControl_CarbonBroker_Card_poster.jpg"
+                    alt=""
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full object-cover opacity-80 transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-navy-900/80 via-navy-900/20 to-transparent" />
+                  <div className="absolute bottom-4 left-4 flex items-center gap-2 rounded-full border border-sky-light/50 bg-sky-light/15 px-3 py-1.5 text-[10px] font-semibold tracking-widest text-sky-light uppercase md:bottom-5 md:left-5">
                   <span className="h-1.5 w-1.5 rounded-full bg-sky-light" style={{ animation: 'pulse 2s cubic-bezier(0.4,0,0.6,1) infinite' }} />
                   Testnet Demo
                 </div>
@@ -725,28 +691,15 @@ export default function Home() {
           <Reveal y={32}>
             <a href="/isawvern" className="group relative mt-8 flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-linear-to-br from-white/6 to-transparent transition-colors hover:border-wheat-light/50 md:flex-row">
               {/* scales-of-justice + ledger visual accent */}
-              <div className="relative flex h-48 w-full flex-none items-center justify-center overflow-hidden bg-linear-to-br from-navy-900 to-navy md:h-auto md:w-72 md:rounded-l-3xl">
-                <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_70%_at_50%_50%,rgba(216,169,63,0.22),transparent_80%)]" />
-                <svg viewBox="0 0 100 120" className="h-28 w-auto opacity-85 md:h-36" aria-hidden="true">
-                  <defs>
-                    <linearGradient id="vn1" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#ecc873" />
-                      <stop offset="100%" stopColor="#5a9bd4" />
-                    </linearGradient>
-                  </defs>
-                  <line x1="50" y1="10" x2="50" y2="84" stroke="url(#vn1)" strokeWidth="3" strokeLinecap="round" />
-                  <line x1="18" y1="24" x2="82" y2="24" stroke="#ecc873" strokeWidth="2.5" strokeLinecap="round" />
-                  <path d="M18 24 L8 50 L28 50 Z" fill="none" stroke="#ecc873" strokeWidth="2" strokeLinejoin="round" />
-                  <path d="M82 24 L72 50 L92 50 Z" fill="none" stroke="#ecc873" strokeWidth="2" strokeLinejoin="round" />
-                  <path d="M6 50 Q18 60 30 50" fill="none" stroke="#ecc873" strokeWidth="2" />
-                  <path d="M70 50 Q82 60 94 50" fill="none" stroke="#ecc873" strokeWidth="2" />
-                  {[0, 1, 2].map((i) => (
-                    <rect key={i} x={22 + i * 20} y="92" width="16" height="16" rx="3" fill="none" stroke="#5a9bd4" strokeWidth="2" strokeOpacity={1 - i * 0.25} />
-                  ))}
-                  <line x1="38" y1="100" x2="42" y2="100" stroke="#5a9bd4" strokeWidth="2" />
-                  <line x1="58" y1="100" x2="62" y2="100" stroke="#5a9bd4" strokeWidth="2" strokeOpacity="0.75" />
-                </svg>
-                <div className="absolute bottom-4 left-4 flex items-center gap-2 rounded-full border border-wheat-light/50 bg-wheat-light/15 px-3 py-1.5 text-[10px] font-semibold tracking-widest text-wheat-light uppercase md:bottom-5 md:left-5">
+              <div className="relative h-48 w-full flex-none overflow-hidden bg-navy-900 md:h-auto md:w-72 md:rounded-l-3xl">
+                  <img
+                    src="/media/CloudControl_iSawVern_Card_poster.jpg"
+                    alt=""
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full object-cover opacity-80 transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-navy-900/80 via-navy-900/20 to-transparent" />
+                  <div className="absolute bottom-4 left-4 flex items-center gap-2 rounded-full border border-wheat-light/50 bg-wheat-light/15 px-3 py-1.5 text-[10px] font-semibold tracking-widest text-wheat-light uppercase md:bottom-5 md:left-5">
                   <span className="h-1.5 w-1.5 rounded-full bg-wheat-light" style={{ animation: 'pulse 2s cubic-bezier(0.4,0,0.6,1) infinite' }} />
                   Waitlist Open
                 </div>
