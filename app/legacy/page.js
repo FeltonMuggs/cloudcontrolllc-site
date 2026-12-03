@@ -143,7 +143,7 @@ function SppVideoCard() {
           onError={() => setSrc('https://i.ytimg.com/vi/1lKCfaz3W8c/hqdefault.jpg')}
           className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-navy-900/85 via-navy-900/20 to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-t from-navy-900/85 via-navy-900/20 to-transparent" />
         <div className="absolute inset-0 flex items-center justify-center">
           <span className="flex h-16 w-16 items-center justify-center rounded-full bg-wheat shadow-lg shadow-black/40 transition-transform group-hover:scale-110">
             <svg viewBox="0 0 24 24" aria-hidden="true" className="ml-1 h-7 w-7 fill-navy-900">
@@ -175,10 +175,10 @@ export default function LegacyPage() {
       <Nav />
 
       {/* ===== HERO ===== */}
-      <section className="relative min-h-screen overflow-hidden bg-gradient-to-b from-navy-900 via-navy-deep to-navy">
+      <section className="relative min-h-screen overflow-hidden bg-linear-to-b from-navy-900 via-navy-deep to-navy">
         <div className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-[radial-gradient(70%_60%_at_50%_0%,rgba(214,183,120,0.14),transparent_70%)]" />
         <div className="relative z-10 mx-auto flex min-h-screen max-w-8xl flex-col justify-center px-6 md:px-10">
-          <div className="mb-7 inline-flex w-fit items-center gap-2.5 rounded-full border border-wheat/40 bg-navy-900/40 px-4 py-2 text-xs font-medium tracking-wide text-wheat backdrop-blur-sm">
+          <div className="mb-7 inline-flex w-fit items-center gap-2.5 rounded-full border border-wheat/40 bg-navy-900/40 px-4 py-2 text-xs font-medium tracking-wide text-wheat backdrop-blur-xs">
             <span className="h-1.5 w-1.5 rounded-full bg-wheat" />
             Cloud Control LLC &middot; Legacy
           </div>
@@ -191,7 +191,7 @@ export default function LegacyPage() {
           </p>
           <div className="mt-10 flex flex-wrap items-center gap-4">
             <a href="#clark-spp" className="rounded-full bg-wheat px-7 py-3.5 text-sm font-semibold text-navy-900 shadow-xl shadow-wheat/30 transition-transform hover:scale-[1.04] active:scale-95">The Clark SPP story</a>
-            <a href="/Cloud-Control-Connected-Construction-Playbook.pdf" target="_blank" rel="noopener noreferrer" className="rounded-full border border-sky-light/40 bg-navy-900/30 px-7 py-3.5 text-sm font-semibold text-cream backdrop-blur-sm transition-colors hover:border-wheat hover:text-wheat-light">The Subcontractor Playbook</a>
+            <a href="/Cloud-Control-Connected-Construction-Playbook.pdf" target="_blank" rel="noopener noreferrer" className="rounded-full border border-sky-light/40 bg-navy-900/30 px-7 py-3.5 text-sm font-semibold text-cream backdrop-blur-xs transition-colors hover:border-wheat hover:text-wheat-light">The Subcontractor Playbook</a>
           </div>
         </div>
       </section>
@@ -217,7 +217,7 @@ export default function LegacyPage() {
 
       {/* ===== CLARK SPP ===== */}
       <section id="clark-spp" className="relative bg-navy-deep px-6 py-24 md:px-10 md:py-32">
-        <div className="mx-auto grid max-w-6xl items-center gap-14 md:grid-cols-[auto,1fr]">
+        <div className="mx-auto grid max-w-6xl items-center gap-14 md:grid-cols-[auto_1fr]">
           <Reveal className="justify-self-center">
             <SppCrest />
           </Reveal>

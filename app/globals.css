@@ -1,8 +1,46 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&display=swap');
+@import 'tailwindcss';
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@theme {
+  --color-navy: #11314f;
+  --color-navy-deep: #0b2237;
+  --color-navy-900: #081a2b;
+  --color-sky: #5a9bd4;
+  --color-sky-light: #a9cde8;
+  --color-sky-pale: #dcebf7;
+  --color-field: #5ea049;
+  --color-field-deep: #3c7a31;
+  --color-wheat: #d8a93f;
+  --color-wheat-light: #ecc873;
+  --color-cream: #f5f2ea;
+  --color-cream-2: #ece6d8;
+  --color-ink: #0e2233;
+  --color-ink-soft: #42627d;
+
+  --font-sans: Inter, system-ui, -apple-system, Segoe UI, sans-serif;
+  --font-serif: Fraunces, Georgia, serif;
+
+  --tracking-tightest: -0.045em;
+
+  --container-8xl: 88rem;
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
 
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }

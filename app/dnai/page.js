@@ -59,7 +59,7 @@ function Reveal({ children, className = '', stagger = false, y = 46 }) {
 /* ---------------- organic hill divider ---------------- */
 function Hills({ from, to, flip = false }) {
   return (
-    <div className={`relative ${from} leading-[0]`} aria-hidden="true">
+    <div className={`relative ${from} leading-0`} aria-hidden="true">
       <svg viewBox="0 0 1440 120" preserveAspectRatio="none" className={`block w-full h-[70px] md:h-[110px] ${flip ? 'rotate-180' : ''}`}>
         <path d="M0,64 C240,110 480,20 720,48 C960,76 1200,118 1440,72 L1440,120 L0,120 Z" className={to} />
       </svg>
@@ -382,10 +382,10 @@ function AccessGate({ onGranted }) {
     setBusy(false);
   };
 
-  const field = 'w-full rounded-xl border border-white/15 bg-navy-900/60 px-4 py-3 text-[15px] text-cream placeholder:text-sky-light/40 outline-none transition-colors focus:border-field';
+  const field = 'w-full rounded-xl border border-white/15 bg-navy-900/60 px-4 py-3 text-[15px] text-cream placeholder:text-sky-light/40 outline-hidden transition-colors focus:border-field';
 
   return (
-    <div className="fixed inset-0 z-[100] grid place-items-center overflow-y-auto bg-navy-deep/80 px-4 py-8 backdrop-blur-md">
+    <div className="fixed inset-0 z-100 grid place-items-center overflow-y-auto bg-navy-deep/80 px-4 py-8 backdrop-blur-md">
       <div className="w-full max-w-md rounded-3xl border border-field/30 bg-navy-900/90 p-8 shadow-2xl shadow-black/50 md:p-10">
         <div className="mb-6 flex items-center gap-3">
           <img src="/logo.png" alt="Cloud Control LLC" className="h-10 w-auto" />
@@ -454,11 +454,11 @@ function DNaIContent() {
       <Nav />
 
       {/* ===== HERO ===== */}
-      <section className="relative min-h-screen overflow-hidden bg-gradient-to-b from-navy-900 via-navy-deep to-navy">
+      <section className="relative min-h-screen overflow-hidden bg-linear-to-b from-navy-900 via-navy-deep to-navy">
         <DNACanvas />
         <div className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-[radial-gradient(70%_60%_at_50%_0%,rgba(94,160,73,0.18),transparent_70%)]" />
         <div className="relative z-10 mx-auto flex min-h-screen max-w-8xl flex-col justify-center px-6 md:px-10">
-          <div className="mb-7 inline-flex w-fit flex-wrap items-center gap-x-3 gap-y-1.5 rounded-full border border-wheat/40 bg-navy-900/40 px-4 py-2 text-xs font-medium tracking-wide backdrop-blur-sm">
+          <div className="mb-7 inline-flex w-fit flex-wrap items-center gap-x-3 gap-y-1.5 rounded-full border border-wheat/40 bg-navy-900/40 px-4 py-2 text-xs font-medium tracking-wide backdrop-blur-xs">
             <span className="inline-flex items-center gap-2 text-field">
               <span className="h-1.5 w-1.5 rounded-full bg-field" />
               Cloud Control LLC &middot; Project DNaI
@@ -499,7 +499,7 @@ function DNaIContent() {
             ))}
           </div>
         </div>
-        <div className="absolute bottom-0 inset-x-0 z-[5] leading-[0]" aria-hidden="true">
+        <div className="absolute bottom-0 inset-x-0 z-5 leading-0" aria-hidden="true">
           <svg viewBox="0 0 1440 220" preserveAspectRatio="none" className="block w-full h-[26vh]">
             <path d="M0,140 C260,80 520,170 760,140 C1000,110 1240,60 1440,120 L1440,220 L0,220 Z" fill="#5ea049" opacity="0.35" />
             <path d="M0,176 C300,120 560,200 820,172 C1080,144 1280,170 1440,150 L1440,220 L0,220 Z" fill="#11314f" />
@@ -573,7 +573,7 @@ function DNaIContent() {
             </p>
           </Reveal>
           <div className="relative mt-16">
-            <div className="absolute left-[27px] top-2 bottom-2 w-[2px] bg-gradient-to-b from-field via-field/60 to-wheat md:left-[31px]" aria-hidden="true" />
+            <div className="absolute left-[27px] top-2 bottom-2 w-[2px] bg-linear-to-b from-field via-field/60 to-wheat md:left-[31px]" aria-hidden="true" />
             <Reveal stagger className="space-y-8">
               {HOW_STEPS.map((s) => (
                 <div key={s.k} className="relative flex gap-6 md:gap-8">
@@ -605,7 +605,7 @@ function DNaIContent() {
             </p>
           </Reveal>
           <Reveal y={32}>
-            <div className="mt-10 flex flex-col items-start gap-4 rounded-3xl border border-wheat/30 bg-wheat/[0.06] p-8 sm:flex-row sm:items-center sm:justify-between">
+            <div className="mt-10 flex flex-col items-start gap-4 rounded-3xl border border-wheat/30 bg-wheat/6 p-8 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <p className="font-mono text-xs uppercase tracking-[0.2em] text-wheat-light">Try it live &middot; interactive</p>
                 <h3 className="mt-2 font-serif text-2xl font-medium text-cream">The Sovereign Genomic Wallet</h3>
@@ -652,8 +652,8 @@ function DNaIContent() {
           </Reveal>
           <Reveal stagger className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {APPLICATIONS.map((c) => (
-              <div key={c.t} className="group rounded-2xl border border-white/10 bg-gradient-to-br from-white/[0.06] to-transparent p-8 transition-colors hover:border-field/40 md:p-9">
-                <div className="mb-5 h-10 w-10 rounded-xl bg-gradient-to-br from-field to-field-deep opacity-90" />
+              <div key={c.t} className="group rounded-2xl border border-white/10 bg-linear-to-br from-white/6 to-transparent p-8 transition-colors hover:border-field/40 md:p-9">
+                <div className="mb-5 h-10 w-10 rounded-xl bg-linear-to-br from-field to-field-deep opacity-90" />
                 <h3 className="text-xl font-semibold text-cream md:text-2xl">{c.t}</h3>
                 <p className="mt-3 leading-relaxed text-sky-light/75">{c.b}</p>
               </div>

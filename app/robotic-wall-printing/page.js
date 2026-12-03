@@ -17,7 +17,7 @@ const FUNDING = [
 
 function Card({ title, text }) {
   return (
-    <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-6">
+    <div className="rounded-2xl border border-white/10 bg-white/4 p-6">
       <h3 className="font-serif text-xl font-semibold text-cream">{title}</h3>
       <p className="mt-2 leading-relaxed text-sky-light/80">{text}</p>
     </div>
@@ -56,7 +56,7 @@ export default function RoboticWallPrintingPage() {
         >
           <source src="/media/CloudControl_RoboticWallPrinting_Hero_1920x1080_muted.mp4" type="video/mp4" />
         </video>
-        <div className="absolute inset-0 bg-gradient-to-t from-navy-deep via-navy-deep/70 to-navy-deep/20" />
+        <div className="absolute inset-0 bg-linear-to-t from-navy-deep via-navy-deep/70 to-navy-deep/20" />
         <div className="relative z-10 mx-auto w-full max-w-6xl px-6 pb-20 pt-40 md:px-10">
           <p className="mb-3 font-mono text-xs uppercase tracking-[0.25em] text-wheat">Project · Construction Robotics</p>
           <h1 className="max-w-3xl font-serif text-5xl font-medium leading-[1.04] md:text-7xl">
@@ -103,7 +103,7 @@ export default function RoboticWallPrintingPage() {
             <h2 className="font-serif text-3xl font-medium md:text-4xl">Where the work is</h2>
             <ul className="mt-8 flex flex-wrap gap-3">
               {JOBS.map((j) => (
-                <li key={j} className="rounded-full border border-white/15 bg-white/[0.04] px-5 py-2.5 text-sky-light/90">{j}</li>
+                <li key={j} className="rounded-full border border-white/15 bg-white/4 px-5 py-2.5 text-sky-light/90">{j}</li>
               ))}
             </ul>
           </div>
@@ -117,7 +117,7 @@ export default function RoboticWallPrintingPage() {
 
       {/* ===== CTA ===== */}
       <section className="px-6 pb-24 md:px-10">
-        <div className="mx-auto max-w-4xl rounded-3xl border border-wheat/30 bg-gradient-to-br from-white/[0.07] to-transparent p-10 text-center md:p-14">
+        <div className="mx-auto max-w-4xl rounded-3xl border border-wheat/30 bg-linear-to-br from-white/[0.07] to-transparent p-10 text-center md:p-14">
           <h2 className="font-serif text-3xl font-medium md:text-4xl">Verifiable infrastructure, from the ground up.</h2>
           <p className="mx-auto mt-4 max-w-2xl text-lg text-sky-light/80">
             Cloud Control LLC builds verifiable data for the built environment. Exploring robotics for your buildings, campus or town? Let&rsquo;s talk.

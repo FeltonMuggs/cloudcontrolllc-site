@@ -123,10 +123,10 @@ export default function BrokerPage() {
       <Nav />
 
       {/* ===== HERO ===== */}
-      <section className="relative min-h-screen overflow-hidden bg-gradient-to-b from-navy-900 via-navy-deep to-navy">
+      <section className="relative min-h-screen overflow-hidden bg-linear-to-b from-navy-900 via-navy-deep to-navy">
         <div className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-[radial-gradient(70%_60%_at_50%_0%,rgba(90,155,212,0.18),transparent_70%)]" />
         <div className="relative z-10 mx-auto flex min-h-screen max-w-8xl flex-col justify-center px-6 md:px-10">
-          <div className="mb-7 inline-flex w-fit flex-wrap items-center gap-x-3 gap-y-1.5 rounded-full border border-wheat/40 bg-navy-900/40 px-4 py-2 text-xs font-medium tracking-wide backdrop-blur-sm">
+          <div className="mb-7 inline-flex w-fit flex-wrap items-center gap-x-3 gap-y-1.5 rounded-full border border-wheat/40 bg-navy-900/40 px-4 py-2 text-xs font-medium tracking-wide backdrop-blur-xs">
             <span className="inline-flex items-center gap-2 text-sky-light">
               <span className="h-1.5 w-1.5 rounded-full bg-sky-light" />
               Cloud Control LLC &middot; Carbon Broker &middot; Coston2 testnet demo
@@ -147,7 +147,7 @@ export default function BrokerPage() {
           </p>
           <div className="mt-10 flex flex-wrap items-center gap-4">
             <a href="#demo" className="rounded-full bg-sky-light px-7 py-3.5 text-sm font-semibold text-navy-900 shadow-xl shadow-sky-light/30 transition-transform hover:scale-[1.04] active:scale-95">Watch the demo</a>
-            <a href="#mission" className="rounded-full border border-sky-light/40 bg-navy-900/30 px-7 py-3.5 text-sm font-semibold text-cream backdrop-blur-sm transition-colors hover:border-wheat hover:text-wheat-light">Why it matters</a>
+            <a href="#mission" className="rounded-full border border-sky-light/40 bg-navy-900/30 px-7 py-3.5 text-sm font-semibold text-cream backdrop-blur-xs transition-colors hover:border-wheat hover:text-wheat-light">Why it matters</a>
           </div>
         </div>
       </section>
@@ -186,7 +186,7 @@ export default function BrokerPage() {
             </p>
           </Reveal>
           <Reveal y={24}>
-            <div className="mt-10 flex flex-col items-start gap-4 rounded-3xl border border-wheat/30 bg-wheat/[0.06] p-8 sm:flex-row sm:items-center sm:justify-between">
+            <div className="mt-10 flex flex-col items-start gap-4 rounded-3xl border border-wheat/30 bg-wheat/6 p-8 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <p className="font-mono text-xs uppercase tracking-[0.2em] text-wheat-light">Try it live &middot; interactive</p>
                 <h3 className="mt-2 font-serif text-2xl font-medium text-cream">The Carbon Broker app</h3>
@@ -241,7 +241,7 @@ export default function BrokerPage() {
             ))}
           </Reveal>
           <Reveal y={24}>
-            <div className="mt-12 rounded-2xl border border-wheat/30 bg-wheat/[0.06] p-6 text-sky-light/80">
+            <div className="mt-12 rounded-2xl border border-wheat/30 bg-wheat/6 p-6 text-sky-light/80">
               <span className="font-semibold text-wheat">Status:</span> Carbon Broker is a working demo on Flare&rsquo;s Coston2 testnet with simulated deal data. No mainnet deployment, no live transactions, and no customer funds &mdash; by design, until the market and compliance gates clear.
             </div>
           </Reveal>

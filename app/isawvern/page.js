@@ -174,11 +174,11 @@ export default function ISawVernPage() {
       <Nav />
 
       {/* ===== HERO ===== */}
-      <section className="relative min-h-screen overflow-hidden bg-gradient-to-b from-navy-900 via-navy-deep to-navy">
+      <section className="relative min-h-screen overflow-hidden bg-linear-to-b from-navy-900 via-navy-deep to-navy">
         <div className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-[radial-gradient(70%_60%_at_50%_0%,rgba(216,169,63,0.16),transparent_70%)]" />
         <div className="relative z-10 mx-auto grid min-h-screen max-w-8xl items-center gap-14 px-6 pb-16 pt-28 md:px-10 lg:grid-cols-[1.15fr_0.85fr]">
           <div>
-            <div className="mb-7 inline-flex w-fit flex-wrap items-center gap-x-3 gap-y-1.5 rounded-full border border-wheat/40 bg-navy-900/40 px-4 py-2 text-xs font-medium tracking-wide backdrop-blur-sm">
+            <div className="mb-7 inline-flex w-fit flex-wrap items-center gap-x-3 gap-y-1.5 rounded-full border border-wheat/40 bg-navy-900/40 px-4 py-2 text-xs font-medium tracking-wide backdrop-blur-xs">
               <span className="inline-flex items-center gap-2 text-wheat-light">
                 <span className="h-1.5 w-1.5 rounded-full bg-wheat-light" style={{ animation: 'pulse 2s cubic-bezier(0.4,0,0.6,1) infinite' }} />
                 Cloud Control LLC &middot; iSawVern.ai &middot; Waitlist open
@@ -198,8 +198,8 @@ export default function ISawVernPage() {
               {VERN_WIDGET_ENABLED && (
                 <a href="#talk-to-vern" onClick={talkToVern} className="rounded-full bg-wheat px-7 py-3.5 text-sm font-semibold text-navy-900 shadow-xl shadow-wheat/25 transition-transform hover:scale-[1.04] active:scale-95">Talk to Vern &rarr;</a>
               )}
-              <a href={`${VERN_SITE}/case-file`} target="_blank" rel="noopener noreferrer" className="rounded-full border border-wheat/60 bg-navy-900/30 px-7 py-3.5 text-sm font-semibold text-wheat-light backdrop-blur-sm transition-colors hover:border-wheat hover:text-wheat">Upload your papers</a>
-              <a href="#defenders" className="rounded-full border border-sky-light/40 bg-navy-900/30 px-7 py-3.5 text-sm font-semibold text-cream backdrop-blur-sm transition-colors hover:border-wheat hover:text-wheat-light">For defender offices &amp; firms</a>
+              <a href={`${VERN_SITE}/case-file`} target="_blank" rel="noopener noreferrer" className="rounded-full border border-wheat/60 bg-navy-900/30 px-7 py-3.5 text-sm font-semibold text-wheat-light backdrop-blur-xs transition-colors hover:border-wheat hover:text-wheat">Upload your papers</a>
+              <a href="#defenders" className="rounded-full border border-sky-light/40 bg-navy-900/30 px-7 py-3.5 text-sm font-semibold text-cream backdrop-blur-xs transition-colors hover:border-wheat hover:text-wheat-light">For defender offices &amp; firms</a>
             </div>
             <p id="talk-to-vern" className="mt-5 max-w-xl font-mono text-[10px] uppercase leading-relaxed tracking-[0.16em] text-sky-light/60">
               {VERN_WIDGET_ENABLED ? 'Live demo' : 'Live demo paused until Dec 5'} &middot; Vern is an AI receptionist, not a lawyer. He takes a message for the attorney or points you to your public defender office. Please don&rsquo;t tell him what happened in your case: this call isn&rsquo;t protected like a conversation with your lawyer. Emergency: call 911. In crisis: call or text 988. Demo only, messages aren&rsquo;t sent to any office. Not legal advice &middot; Not affiliated with VIDC.
@@ -214,7 +214,7 @@ export default function ISawVernPage() {
                   listening
                 </span>
               </div>
-              <div className="relative aspect-[4/5]">
+              <div className="relative aspect-4/5">
                 <img src={VERN_PORTRAIT} alt="I Saw Vern AI crest: Legal Navigator, not Legal Advice" className="absolute inset-0 h-full w-full object-contain px-8 pb-20 pt-10" />
                 <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_45%,transparent_35%,rgba(8,26,43,0.65)_100%)]" />
                 <div className="absolute bottom-4 left-4 border-l-2 border-wheat pl-3">
@@ -291,7 +291,7 @@ export default function ISawVernPage() {
             ))}
           </Reveal>
           <Reveal y={24}>
-            <div className="mt-12 flex flex-col items-start gap-4 rounded-3xl border border-wheat/30 bg-wheat/[0.06] p-8 sm:flex-row sm:items-center sm:justify-between">
+            <div className="mt-12 flex flex-col items-start gap-4 rounded-3xl border border-wheat/30 bg-wheat/6 p-8 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <p className="font-mono text-xs uppercase tracking-[0.2em] text-wheat-light">Partner pilot</p>
                 <h3 className="mt-2 font-serif text-2xl font-medium text-cream">Bring Vern to your office</h3>

@@ -53,7 +53,7 @@ export default function GbaCertifiedPage() {
         <div className="mx-auto grid max-w-6xl gap-14 lg:grid-cols-2 lg:gap-20">
           <div>
             <div className="mb-5 flex items-center gap-4">
-              <a href="https://gbaglobal.org/" target="_blank" rel="noopener noreferrer" title="Government Blockchain Association" className="inline-flex items-center rounded-lg bg-white px-3.5 py-2 shadow-sm ring-1 ring-black/5 transition-transform hover:scale-[1.04]">
+              <a href="https://gbaglobal.org/" target="_blank" rel="noopener noreferrer" title="Government Blockchain Association" className="inline-flex items-center rounded-lg bg-white px-3.5 py-2 shadow-xs ring-1 ring-black/5 transition-transform hover:scale-[1.04]">
                 <img src="/gba-logo.png" alt="Government Blockchain Association (GBA)" className="h-9 w-auto" />
               </a>
               <p className="font-mono text-xs uppercase tracking-[0.25em] text-wheat">GBA Certified</p>
