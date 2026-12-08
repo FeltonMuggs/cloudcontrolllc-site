@@ -788,6 +788,9 @@ export default function Home() {
             <img src="/logo.png" alt="Cloud Control LLC" className="h-10 w-auto" />
             <span className="text-sm text-sky-light/70">Cloud Control LLC &middot; Colonial Beach, VA</span>
           </div>
+          <a href="/pow/" className="text-sm text-sky-light/70 transition-colors hover:text-wheat-light">
+            Books &middot; Proof of Worth Press
+          </a>
           <nav aria-label="Cloud Control LLC on social media" className="flex flex-wrap items-center gap-5 text-sm text-sky-light/70">
             {SOCIAL_LINKS.map((l) => (
               <a key={l.href} href={l.href} target="_blank" rel="noopener" className="transition-colors hover:text-wheat-light">{l.label}</a>

@@ -1,8 +1,10 @@
 export const metadata = {
   metadataBase: new URL('https://cloudcontrolllc.com'),
-  title: 'Proof of Worth Press — Cocaine & Blockchain by Felton Muggs',
+  title: 'Cocaine & Blockchain by Felton Muggs — Memoir | Proof of Worth Press',
   description:
-    'Proof of Worth Press is an independent imprint publishing under its own Bowker-registered ISBNs, with the Kindle edition on Amazon KDP. First title: Cocaine & Blockchain: A Proof of Worth Story by Felton Muggs. Kindle pre-order open now.',
+    'Cocaine & Blockchain: A Proof of Worth Story — a memoir by Felton Muggs, from 4 a.m. offshore poker tables to building on the blockchain. Kindle pre-order open now; paperback and hardcover coming from Proof of Worth Press.',
+  keywords: ['Cocaine and Blockchain', 'Felton Muggs', 'blockchain memoir', 'online poker memoir', 'Proof of Worth Press', 'Kindle pre-order'],
+  authors: [{ name: 'Felton Muggs', url: 'https://www.amazon.com/author/feltonmuggs' }],
   alternates: { canonical: '/pow/' },
   openGraph: {
     title: 'Cocaine & Blockchain — A Proof of Worth Story',
