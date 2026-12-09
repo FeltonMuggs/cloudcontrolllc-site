@@ -8,7 +8,13 @@
  *   When a print edition goes live, set its `status` to 'live' and add its `url`.
  */
 
-const AMAZON_KINDLE = 'https://www.amazon.com/dp/B0HLDLZ9V8';
+const AMAZON_KINDLE_PLAIN = 'https://www.amazon.com/dp/B0HLDLZ9V8';
+// Amazon Attribution: paste the full tracking URL Amazon Ads gives you for a
+// "Website - cloudcontrolllc.com/pow" tag here. Every pre-order button on the page
+// switches to it, so pre-orders from this page show up in your Attribution report.
+// Leave empty to use the plain Amazon link.
+const AMAZON_ATTRIBUTION_URL = '';
+const AMAZON_KINDLE = AMAZON_ATTRIBUTION_URL || AMAZON_KINDLE_PLAIN;
 const AMAZON_FOLLOW = 'https://www.amazon.com/e/B0HLGZCW7H';
 const AMAZON_AUTHOR = 'https://www.amazon.com/author/feltonmuggs';
 const BOOK_EMAIL = 'feltonmuggs@gmail.com';
@@ -79,10 +85,25 @@ const PILLARS = [
 const SOCIALS = [
   { label: 'YouTube', handle: '@FeltonMuggs', href: 'https://www.youtube.com/@FeltonMuggs' },
   { label: 'TikTok', handle: '@feltonmuggs', href: 'https://www.tiktok.com/@feltonmuggs' },
+  { label: 'Instagram', handle: '@feltonmuggs', href: 'https://www.instagram.com/feltonmuggs/' },
   { label: 'X', handle: '@FeltonMuggs', href: 'https://x.com/FeltonMuggs' },
   { label: 'Facebook', handle: 'Cocaine & Blockchain', href: 'https://www.facebook.com/profile.php?id=61594709701612' },
   { label: 'Amazon', handle: 'Felton Muggs author page', href: AMAZON_AUTHOR },
 ];
+
+const PAGE_URL = 'https://cloudcontrolllc.com/pow/';
+const AUTHOR_ID = `${PAGE_URL}#felton-muggs`;
+const PUBLISHER_ID = `${PAGE_URL}#publisher`;
+const BOOK_ID = `${PAGE_URL}#book`;
+
+// Sends a GA4 event (through the site's GTM container) whenever someone clicks
+// through to Amazon, so the page's pre-order clicks are measurable in Analytics.
+const AMAZON_CLICK_SCRIPT = `document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href*="amazon.com"]');
+  if (!a) return;
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ event: 'amazon_click', link_url: a.href, link_text: (a.textContent || '').trim().slice(0, 80), page: 'pow' });
+});`;
 
 function bookJsonLd() {
   const workExample = EDITIONS.map((e) => {
@@ -106,14 +127,54 @@ function bookJsonLd() {
   });
   return {
     '@context': 'https://schema.org',
-    '@type': 'Book',
-    name: 'Cocaine & Blockchain: A Proof of Worth Story',
-    author: { '@type': 'Person', name: 'Felton Muggs', url: AMAZON_AUTHOR },
-    publisher: { '@type': 'Organization', name: 'Proof of Worth Press', url: 'https://cloudcontrolllc.com/pow/' },
-    genre: 'Memoir',
-    image: 'https://cloudcontrolllc.com/pow/cocaine-and-blockchain-cover.webp',
-    url: 'https://cloudcontrolllc.com/pow/',
-    workExample,
+    '@graph': [
+      {
+        '@type': 'Book',
+        '@id': BOOK_ID,
+        name: 'Cocaine & Blockchain: A Proof of Worth Story',
+        alternateName: 'Cocaine and Blockchain',
+        author: { '@id': AUTHOR_ID },
+        publisher: { '@id': PUBLISHER_ID },
+        genre: ['Memoir', 'Autobiography'],
+        about: ['Online poker', 'Blockchain', 'Proof of worth'],
+        inLanguage: 'en',
+        image: `${PAGE_URL}cocaine-and-blockchain-cover.webp`,
+        url: PAGE_URL,
+        sameAs: [AMAZON_KINDLE_PLAIN],
+        workExample,
+      },
+      {
+        '@type': 'Person',
+        '@id': AUTHOR_ID,
+        name: 'Felton Muggs',
+        description: 'Author of Cocaine & Blockchain: A Proof of Worth Story.',
+        url: PAGE_URL,
+        sameAs: SOCIALS.map((s) => s.href),
+      },
+      {
+        '@type': 'Organization',
+        '@id': PUBLISHER_ID,
+        name: 'Proof of Worth Press',
+        url: PAGE_URL,
+        logo: `${PAGE_URL}cocaine-and-blockchain-cover.webp`,
+        email: BOOK_EMAIL,
+      },
+      {
+        '@type': 'WebPage',
+        '@id': `${PAGE_URL}#webpage`,
+        url: PAGE_URL,
+        name: 'Cocaine & Blockchain by Felton Muggs | Proof of Worth Press',
+        mainEntity: { '@id': BOOK_ID },
+        isPartOf: { '@type': 'WebSite', name: 'Cloud Control LLC', url: 'https://cloudcontrolllc.com/' },
+        breadcrumb: {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Cloud Control LLC', item: 'https://cloudcontrolllc.com/' },
+            { '@type': 'ListItem', position: 2, name: 'Proof of Worth Press', item: PAGE_URL },
+          ],
+        },
+      },
+    ],
   };
 }
 
@@ -125,6 +186,7 @@ export default function ProofOfWorthPressPage() {
   return (
     <main id="top" className="relative min-h-screen bg-navy-900 text-cream">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(bookJsonLd()) }} />
+      <script dangerouslySetInnerHTML={{ __html: AMAZON_CLICK_SCRIPT }} />
 
       {/* ---------- header ---------- */}
       <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-navy-900/85 backdrop-blur-md">
@@ -207,6 +269,7 @@ export default function ProofOfWorthPressPage() {
                       alt="Cover of Cocaine and Blockchain by Felton Muggs: glowing gold and blue hexagonal circuit lines around the title"
                       width="585"
                       height="961"
+                      fetchPriority="high"
                       className="block w-full rounded-r-md rounded-l-sm shadow-[0_40px_80px_-20px_rgba(0,0,0,0.8)] ring-1 ring-white/10"
                     />
                     <div className="pointer-events-none absolute inset-y-0 left-0 w-3 rounded-l-sm bg-linear-to-r from-black/50 to-transparent" aria-hidden="true" />
@@ -346,6 +409,32 @@ export default function ProofOfWorthPressPage() {
       </section>
 
       {/* ---------- follow + contact ---------- */}
+      {/* ---------- about the author ---------- */}
+      <section id="author" className="px-6 pt-20 md:px-10 md:pt-28">
+        <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-[0.25em] text-wheat">About the author</p>
+            <h2 className="mt-3 font-serif text-3xl font-medium leading-tight text-cream md:text-4xl">Who is Felton Muggs?</h2>
+          </div>
+          <div className="space-y-5 text-lg leading-relaxed text-sky-light/85">
+            <p>
+              Felton Muggs started as a screen name: the persona that sat down at offshore online poker tables at 4 a.m. and didn&apos;t get up
+              until the sun did. Behind it was a kid who grew up in Panama, Florida, Germany and California, then spent years in the DC
+              region selling technology to the federal government and chasing every edge he could find.
+            </p>
+            <p>
+              The drive never went away. It just needed a better ledger. A long stretch of recovery sent him back to a childhood coin
+              collection, and studying what money really is led him straight into blockchain: systems where every record is permanent
+              and nobody can rig the table.
+            </p>
+            <p>
+              <span className="font-semibold text-cream">Cocaine &amp; Blockchain: A Proof of Worth Story</span> is his first book, written
+              from the Northern Neck of Virginia.
+            </p>
+          </div>
+        </div>
+      </section>
+
       <section id="follow" className="px-6 py-20 md:px-10 md:py-24">
         <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-2">
           <div>
