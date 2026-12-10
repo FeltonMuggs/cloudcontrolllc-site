@@ -202,7 +202,7 @@ export default function ISawVernPage() {
               <a href="#defenders" className="rounded-full border border-sky-light/40 bg-navy-900/30 px-7 py-3.5 text-sm font-semibold text-cream backdrop-blur-xs transition-colors hover:border-wheat hover:text-wheat-light">For defender offices &amp; firms</a>
             </div>
             <p id="talk-to-vern" className="mt-5 max-w-xl font-mono text-[10px] uppercase leading-relaxed tracking-[0.16em] text-sky-light/60">
-              {VERN_WIDGET_ENABLED ? 'Live demo' : 'Live demo paused until Dec 5'} &middot; Vern is an AI receptionist, not a lawyer. He takes a message for the attorney or points you to your public defender office. Please don&rsquo;t tell him what happened in your case: this call isn&rsquo;t protected like a conversation with your lawyer. Emergency: call 911. In crisis: call or text 988. Demo only, messages aren&rsquo;t sent to any office. Not legal advice &middot; Not affiliated with VIDC.
+              {VERN_WIDGET_ENABLED ? 'Live demo' : 'Live demo paused'} &middot; Vern is an AI receptionist, not a lawyer. He takes a message for the attorney or points you to your public defender office. Please don&rsquo;t tell him what happened in your case: this call isn&rsquo;t protected like a conversation with your lawyer. Emergency: call 911. In crisis: call or text 988. Demo only, messages aren&rsquo;t sent to any office. Not legal advice &middot; Not affiliated with VIDC.
             </p>
           </div>
           <div className="relative mx-auto w-full max-w-sm lg:max-w-md">
