@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { PRICING_TIERS, FAQS } from './content';
 
 /* ---------------- smooth scroll ---------------- */
 function useSmoothScroll() {
@@ -102,6 +103,8 @@ const NAV_LINKS = [
   { label: 'Mission', href: '#mission' },
   { label: 'How it works', href: '#how' },
   { label: 'For defenders', href: '#defenders' },
+  { label: 'Pricing', href: '#pricing' },
+  { label: 'FAQ', href: '#faq' },
 ];
 function Nav() {
   const [scrolled, setScrolled] = useState(false);
@@ -202,7 +205,7 @@ export default function ISawVernPage() {
               <a href="#defenders" className="rounded-full border border-sky-light/40 bg-navy-900/30 px-7 py-3.5 text-sm font-semibold text-cream backdrop-blur-xs transition-colors hover:border-wheat hover:text-wheat-light">For defender offices &amp; firms</a>
             </div>
             <p id="talk-to-vern" className="mt-5 max-w-xl font-mono text-[10px] uppercase leading-relaxed tracking-[0.16em] text-sky-light/60">
-              {VERN_WIDGET_ENABLED ? 'Live demo' : 'Live demo paused until Dec 5'} &middot; Vern is an AI receptionist, not a lawyer. He takes a message for the attorney or points you to your public defender office. Please don&rsquo;t tell him what happened in your case: this call isn&rsquo;t protected like a conversation with your lawyer. Emergency: call 911. In crisis: call or text 988. Demo only, messages aren&rsquo;t sent to any office. Not legal advice &middot; Not affiliated with VIDC.
+              {VERN_WIDGET_ENABLED ? 'Live demo' : 'Live demo paused'} &middot; Vern is an AI receptionist, not a lawyer. He takes a message for the attorney or points you to your public defender office. Please don&rsquo;t tell him what happened in your case: this call isn&rsquo;t protected like a conversation with your lawyer. Emergency: call 911. In crisis: call or text 988. Demo only, messages aren&rsquo;t sent to any office. Not legal advice &middot; Not affiliated with VIDC.
             </p>
           </div>
           <div className="relative mx-auto w-full max-w-sm lg:max-w-md">
@@ -305,6 +308,58 @@ export default function ISawVernPage() {
               <span className="font-semibold text-wheat">Status &amp; scope:</span> iSawVern is in development, with a waitlist open now. The on-chain record is not yet live. Vern is a legal navigator, not a licensed attorney: nothing here is legal advice, representation, or a prediction of outcome, and using it does not create an attorney&ndash;client relationship.
             </div>
           </Reveal>
+        </div>
+      </section>
+
+      {/* ===== PRICING ===== */}
+      <section id="pricing" className="relative bg-navy-deep px-6 py-24 md:px-10 md:py-32">
+        <div className="mx-auto max-w-6xl">
+          <Reveal>
+            <p className="mb-3 font-mono text-xs uppercase tracking-[0.25em] text-wheat-light">Office pricing</p>
+            <h2 className="font-serif max-w-3xl text-3xl font-medium leading-[1.15] text-cream md:text-5xl">
+              Priced per office, <span className="italic text-wheat-light">not per caller.</span>
+            </h2>
+            <p className="mt-6 max-w-3xl text-lg leading-relaxed text-sky-light/80">
+              An AI receptionist for public defender offices in Virginia and beyond. Start with a free 90-day founding pilot, then pick the plan that fits your office.
+            </p>
+          </Reveal>
+          <Reveal stagger className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {PRICING_TIERS.map((t) => (
+              <div key={t.name} className={`flex flex-col rounded-2xl border p-8 ${t.featured ? 'border-wheat/50 bg-wheat/6' : 'border-white/10 bg-navy-900/40'}`}>
+                <h3 className="font-mono text-xs uppercase tracking-[0.22em] text-wheat-light">{t.name}</h3>
+                <p className="mt-4 font-serif text-5xl font-semibold text-cream">{t.price}</p>
+                <p className="mt-1 text-sm text-sky-light/60">{t.unit}</p>
+                <p className="mt-5 leading-relaxed text-sky-light/80">{t.body}</p>
+              </div>
+            ))}
+          </Reveal>
+          <Reveal y={24}>
+            <div className="mt-10 flex flex-wrap items-center gap-4">
+              <a href={`${VERN_SITE}/#partners`} target="_blank" rel="noopener noreferrer" className="rounded-full bg-wheat px-7 py-3.5 text-sm font-semibold text-navy-900 shadow-xl shadow-wheat/20 transition-transform hover:scale-[1.04] active:scale-95">Start a founding pilot &rarr;</a>
+              <a href={INQUIRY} className="rounded-full border border-sky-light/40 px-7 py-3.5 text-sm font-semibold text-cream transition-colors hover:border-wheat hover:text-wheat-light">Ask about statewide pricing</a>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ===== FAQ ===== */}
+      <section id="faq" className="relative bg-navy px-6 py-24 md:px-10 md:py-32">
+        <div className="mx-auto max-w-4xl">
+          <Reveal>
+            <p className="mb-3 font-mono text-xs uppercase tracking-[0.25em] text-wheat-light">FAQ</p>
+            <h2 className="font-serif text-3xl font-medium leading-[1.15] text-cream md:text-5xl">Questions about Vern</h2>
+          </Reveal>
+          <div className="mt-12 divide-y divide-white/10 border-y border-white/10">
+            {FAQS.map((f) => (
+              <details key={f.q} className="group py-6">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 font-serif text-xl text-cream">
+                  <h3 className="font-medium">{f.q}</h3>
+                  <span className="text-wheat-light transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+                </summary>
+                <p className="mt-4 max-w-3xl leading-relaxed text-sky-light/80">{f.a}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
 

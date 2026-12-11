@@ -1,14 +1,37 @@
+import { PRICING_TIERS, FAQS } from './content';
+
+const URL_ = 'https://cloudcontrolllc.com/isawvern';
+const DESCRIPTION =
+  'iSawVern (pronounced "I saw Vern") is an AI receptionist and legal navigator for public defender offices. Vern answers the office line, takes a five-detail message, routes emergencies to 911 and 988, and never takes case facts on an open call. Founding pilot free for 90 days. Not legal advice.';
+
 export const metadata = {
   metadataBase: new URL('https://cloudcontrolllc.com'),
-  title: 'iSawVern — AI Legal Navigator | Cloud Control LLC',
-  description:
-    'iSawVern.ai (pronounced "I saw Vern") is a Cloud Control LLC project: Vern, an AI legal navigator for people who feel the justice system is being used against them, with a verifiable on-chain record in development. Not legal advice.',
+  title: 'iSawVern — AI Receptionist & Legal Navigator for Public Defender Offices | Cloud Control LLC',
+  description: DESCRIPTION,
+  keywords: [
+    'AI receptionist for public defender offices',
+    'AI legal navigator',
+    'public defender office phone answering',
+    'indigent defense technology',
+    'Virginia public defender',
+    'legal intake AI',
+    'tamper-evident legal records',
+    'iSawVern',
+    'Vern AI',
+    'Cloud Control LLC',
+    'Colonial Beach Virginia',
+    'Northern Neck Virginia',
+  ],
+  alternates: { canonical: '/isawvern' },
+  robots: { index: true, follow: true },
   openGraph: {
-    title: 'iSawVern — Your rights, immutably navigated',
-    description: 'Meet Vern: an AI legal navigator with a tamper-evident record. A Cloud Control LLC project.',
-    url: 'https://cloudcontrolllc.com/isawvern',
+    title: 'iSawVern — Every call answered. AI receptionist for public defender offices.',
+    description:
+      'Vern answers the office line, takes clean messages and points callers to the right public defender office. Founding pilot free for 90 days.',
+    url: URL_,
     siteName: 'Cloud Control LLC',
     type: 'website',
+    locale: 'en_US',
     images: [
       {
         url: '/isawvern/og.jpg',
@@ -20,12 +43,73 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'iSawVern — Your rights, immutably navigated',
-    description: 'Meet Vern: an AI legal navigator with a tamper-evident record. A Cloud Control LLC project.',
+    title: 'iSawVern — AI receptionist for public defender offices',
+    description: 'Every call answered. Legal navigation, not legal advice. Founding pilot free for 90 days.',
     images: ['/isawvern/og.jpg'],
   },
 };
 
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': 'https://cloudcontrolllc.com/#org',
+      name: 'Cloud Control LLC',
+      url: 'https://cloudcontrolllc.com',
+      logo: 'https://cloudcontrolllc.com/logo.png',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Colonial Beach',
+        addressRegion: 'VA',
+        addressCountry: 'US',
+      },
+      areaServed: { '@type': 'State', name: 'Virginia' },
+    },
+    {
+      '@type': 'SoftwareApplication',
+      '@id': `${URL_}#app`,
+      name: 'iSawVern',
+      alternateName: ['Vern', 'iSawVern.ai'],
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'Web',
+      url: URL_,
+      description: DESCRIPTION,
+      publisher: { '@id': 'https://cloudcontrolllc.com/#org' },
+      audience: { '@type': 'BusinessAudience', name: 'Public defender offices and law firms' },
+      offers: PRICING_TIERS.filter((t) => t.amount !== null).map((t) => ({
+        '@type': 'Offer',
+        name: t.name,
+        price: String(t.amount),
+        priceCurrency: 'USD',
+        description: t.body,
+        url: `${URL_}#pricing`,
+      })),
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${URL_}#faq`,
+      mainEntity: FAQS.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Cloud Control LLC', item: 'https://cloudcontrolllc.com' },
+        { '@type': 'ListItem', position: 2, name: 'iSawVern', item: URL_ },
+      ],
+    },
+  ],
+};
+
 export default function ISawVernLayout({ children }) {
-  return children;
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      {children}
+    </>
+  );
 }

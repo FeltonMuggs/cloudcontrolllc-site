@@ -463,6 +463,7 @@ export default function Home() {
             <a href="#approach" className="rounded-full border border-sky-light/40 bg-navy-900/30 px-7 py-3.5 text-sm font-semibold text-cream backdrop-blur-xs transition-colors hover:border-wheat hover:text-wheat-light">See how it works</a>
             <a href="/gba-certified/" className="flex items-center gap-2 rounded-full border border-wheat/50 bg-navy-900/30 px-6 py-3.5 text-sm font-semibold text-wheat-light backdrop-blur-xs transition-colors hover:border-wheat hover:text-cream"><span className="h-1.5 w-1.5 rounded-full bg-wheat" />GBA Certified</a>
             <a href="/legacy/" className="flex items-center gap-2 rounded-full border border-wheat/50 bg-navy-900/30 px-6 py-3.5 text-sm font-semibold text-wheat-light backdrop-blur-xs transition-colors hover:border-wheat hover:text-cream"><span className="h-1.5 w-1.5 rounded-full bg-sky-light" />Project Legacy</a>
+            <a href="/isawvern/" className="flex items-center gap-2 rounded-full border border-wheat/50 bg-navy-900/30 px-6 py-3.5 text-sm font-semibold text-wheat-light backdrop-blur-xs transition-colors hover:border-wheat hover:text-cream"><span className="h-1.5 w-1.5 rounded-full bg-wheat-light" style={{ animation: 'pulse 2s cubic-bezier(0.4,0,0.6,1) infinite' }} />iSawVern &middot; AI Legal Navigator</a>
           </div>
         </div>
         <div className="pointer-events-none absolute bottom-7 left-1/2 z-10 -translate-x-1/2 text-[11px] uppercase tracking-[0.3em] text-sky-light/60">Scroll to explore</div>
