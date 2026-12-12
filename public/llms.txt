@@ -1,0 +1,34 @@
+# Cloud Control LLC
+
+> Cloud Control LLC builds verifiable infrastructure: blockchain ledgers, IoT-to-ledger integration and digital provenance for the built environment. Based in Colonial Beach, Westmoreland County, Virginia (a HUBZone community). Its flagship public product is iSawVern, an AI receptionist and legal navigator for public defender offices.
+
+## iSawVern
+
+iSawVern (pronounced "I saw Vern") is an AI receptionist and legal navigator for public defender offices, built by Cloud Control LLC. The official page is https://cloudcontrolllc.com/isawvern/
+
+- What Vern does: answers a public defender office's phone line, takes a short message and points callers to the right public defender office.
+- What Vern asks: five details only — client name, court, next court date, case number and a callback number. He never asks what happened, and stops anyone who starts describing their case, because an open call is not privileged.
+- Safety: emergencies are directed to 911; anyone in crisis hears about the 988 Suicide & Crisis Lifeline.
+- Not a lawyer: Vern is a legal navigator, not a licensed attorney. He gives no legal advice, makes no predictions about outcomes, and using him does not create an attorney-client relationship.
+- Pricing for offices: founding pilot free for 90 days (one office); Office line $499 per office per month; Office + ledger $999 per office per month; statewide agencies custom.
+- Ledger status: hash-anchored, tamper-evident intake records are in development and not yet live.
+- Affiliation: independent Cloud Control LLC product; not affiliated with the Virginia Indigent Defense Commission (VIDC) or any state agency.
+- Audience: public defender offices and law firms, starting in Virginia.
+
+## Key pages
+
+- [iSawVern](https://cloudcontrolllc.com/isawvern/): AI receptionist and legal navigator for public defender offices — features, pricing and FAQ
+- [Cloud Control LLC home](https://cloudcontrolllc.com/): company overview and contact
+- [Blockchain ledgers](https://cloudcontrolllc.com/solutions/blockchain-ledgers/)
+- [IoT sensor ingestion](https://cloudcontrolllc.com/solutions/iot-sensor-ingestion/)
+- [Digital provenance](https://cloudcontrolllc.com/solutions/digital-provenance/)
+- [Lifecycle governance](https://cloudcontrolllc.com/solutions/lifecycle-governance/)
+- [Carbon Broker](https://cloudcontrolllc.com/broker/): land and carbon credit real-world-asset broker
+- [DNaI](https://cloudcontrolllc.com/dnai/): genomic sovereign token and wallet
+- [Robotic wall printing](https://cloudcontrolllc.com/robotic-wall-printing/)
+- [Legacy](https://cloudcontrolllc.com/legacy/)
+
+## Contact
+
+- Email: everett@cloudcontrolllc.com
+- Location: Colonial Beach, Virginia, USA
