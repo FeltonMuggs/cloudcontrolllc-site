@@ -8,6 +8,8 @@
  *   When a print edition goes live, set its `status` to 'live' and add its `url`.
  */
 
+import SongPlayer from './SongPlayer';
+
 const AMAZON_KINDLE_PLAIN = 'https://www.amazon.com/dp/B0HLDLZ9V8';
 // Amazon Attribution: paste the full tracking URL Amazon Ads gives you for a
 // "Website - cloudcontrolllc.com/pow" tag here. Every pre-order button on the page
@@ -187,6 +189,7 @@ export default function ProofOfWorthPressPage() {
     <main id="top" className="relative min-h-screen bg-navy-900 text-cream">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(bookJsonLd()) }} />
       <script dangerouslySetInnerHTML={{ __html: AMAZON_CLICK_SCRIPT }} />
+      <SongPlayer />
 
       {/* ---------- header ---------- */}
       <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-navy-900/85 backdrop-blur-md">
