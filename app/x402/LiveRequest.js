@@ -3,6 +3,9 @@
 import { useState } from 'react';
 
 const ENDPOINT = '/lab/unlock';
+// Always call the production paywall (a Cloudflare Worker on cloudcontrolllc.com),
+// so the button also works on Pages preview deployments. The Worker sends CORS headers.
+const ENDPOINT_URL = `https://cloudcontrolllc.com${ENDPOINT}`;
 
 function decode(header) {
   try {
@@ -22,7 +25,7 @@ export default function LiveRequest() {
   async function run() {
     setState({ status: 'loading' });
     try {
-      const res = await fetch(ENDPOINT, { headers: { accept: 'application/json' }, cache: 'no-store' });
+      const res = await fetch(ENDPOINT_URL, { headers: { accept: 'application/json' }, cache: 'no-store' });
       const header = res.headers.get('payment-required');
       const tag = header ? decode(header) : null;
       setState({ status: 'done', code: res.status, tag, raw: header });
