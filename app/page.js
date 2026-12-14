@@ -121,6 +121,7 @@ const PROJECT_LINKS = [
   { label: 'Carbon Broker', href: '/broker', text: 'text-sky-light hover:text-cream', dot: 'bg-sky-light', tag: 'Testnet Demo' },
   { label: 'iSawVern', href: '/isawvern', text: 'text-wheat-light hover:text-cream', dot: 'bg-wheat-light', tag: 'Waitlist Open' },
   { label: 'Robotic Wall Printing', href: '/robotic-wall-printing', text: 'text-sky-light hover:text-cream', dot: 'bg-wheat', tag: 'New Video' },
+  { label: 'x402 Payments', href: '/x402', text: 'text-field hover:text-cream', dot: 'bg-field', tag: 'Live Demo' },
 ];
 function Nav() {
   const [scrolled, setScrolled] = useState(false);
@@ -750,6 +751,38 @@ export default function Home() {
                 </p>
                 <div className="mt-8 flex items-center gap-2 text-sm font-semibold text-wheat transition-colors group-hover:text-cream">
                   Watch the overview
+                  <svg viewBox="0 0 20 20" className="h-4 w-4 transition-transform group-hover:translate-x-1" fill="currentColor" aria-hidden="true">
+                    <path fillRule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clipRule="evenodd" />
+                  </svg>
+                </div>
+              </div>
+            </a>
+          </Reveal>
+          <Reveal y={32}>
+            <a href="/x402" className="group relative mt-8 flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-linear-to-br from-white/6 to-transparent transition-colors hover:border-field/50 md:flex-row">
+              {/* price-tag visual accent */}
+              <div className="relative flex h-48 w-full flex-none flex-col justify-center gap-2 overflow-hidden bg-navy-900 px-7 font-mono text-[12px] leading-relaxed md:h-auto md:w-72 md:rounded-l-3xl">
+                <span className="text-sky-light/50">GET /lab/unlock</span>
+                <span className="text-wheat-light">HTTP/2 402 Payment Required</span>
+                <span className="text-sky-light/70">price: 0.01 USDC</span>
+                <span className="text-sky-light/70">network: Base</span>
+                <span className="text-field">&rarr; paid &middot; 200 OK</span>
+                <div className="absolute bottom-4 left-4 flex items-center gap-2 rounded-full border border-field/50 bg-field/15 px-3 py-1.5 font-sans text-[10px] font-semibold tracking-widest text-field uppercase md:bottom-5 md:left-5">
+                  <span className="h-1.5 w-1.5 rounded-full bg-field" style={{ animation: 'pulse 2s cubic-bezier(0.4,0,0.6,1) infinite' }} />
+                  Live Demo
+                </div>
+              </div>
+              {/* text */}
+              <div className="flex flex-1 flex-col justify-center p-8 md:p-12">
+                <p className="font-mono text-xs uppercase tracking-[0.25em] text-wheat">Machine Payments</p>
+                <h3 className="font-serif mt-3 text-3xl font-semibold leading-tight text-cream md:text-4xl">
+                  x402 Payments
+                </h3>
+                <p className="mt-4 max-w-xl text-lg leading-relaxed text-sky-light/80">
+                  Get paid by the AI agents already reading your site. A live demo of x402: a page that agents pay for per request in USDC, with no accounts, cards or middlemen. We set it up for Northern Neck businesses.
+                </p>
+                <div className="mt-8 flex items-center gap-2 text-sm font-semibold text-wheat transition-colors group-hover:text-cream">
+                  Try the live demo
                   <svg viewBox="0 0 20 20" className="h-4 w-4 transition-transform group-hover:translate-x-1" fill="currentColor" aria-hidden="true">
                     <path fillRule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clipRule="evenodd" />
                   </svg>
