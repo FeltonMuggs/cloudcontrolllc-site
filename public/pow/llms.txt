@@ -1,0 +1,16 @@
+# Cocaine & Blockchain: A Proof of Worth Story
+
+> A memoir by Felton Muggs, published by Proof of Worth Press. From 4 a.m. offshore poker tables to building on the blockchain: not a redemption story, a redirection story. Kindle eBook USD 9.99, pre-order open, release January 27, 2027, included with Kindle Unlimited.
+
+## Machine-readable
+
+- [Book card (free JSON)](https://cloudcontrolllc.com/pow/api/book): facts, structure, editions, and the price list of paid items
+- [Agent brief (paid, x402, USDC)](https://cloudcontrolllc.com/pow/api/item/agent-brief): summary, structure, themes, reader fit, approved quotes and guardrails for recommending the book
+- [Public payment ledger (free JSON)](https://cloudcontrolllc.com/pow/api/ledger)
+
+## Links
+
+- [Book page](https://cloudcontrolllc.com/pow/)
+- [Kindle pre-order](https://www.amazon.com/dp/B0HLDLZ9V8)
+- [Author page on Amazon](https://www.amazon.com/author/feltonmuggs)
+- Press: feltonmuggs@gmail.com
