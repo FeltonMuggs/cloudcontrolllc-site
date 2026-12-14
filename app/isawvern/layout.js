@@ -87,6 +87,18 @@ const jsonLd = {
       })),
     },
     {
+      '@type': 'VideoObject',
+      '@id': `${URL_}#video`,
+      name: 'iSawVern: AI Legal Navigator for Public Defender Offices',
+      description:
+        'How Vern, an AI receptionist and legal navigator, answers every call for a public defender office, the safeguards it follows, and the founding pilot offer. Legal navigation, not legal advice.',
+      thumbnailUrl: 'https://cloudcontrolllc.com/isawvern/isawvern-explainer-poster.jpg',
+      contentUrl: 'https://cloudcontrolllc.com/isawvern/isawvern-explainer.mp4',
+      uploadDate: '2026-12-14',
+      duration: 'PT4M54S',
+      publisher: { '@id': 'https://cloudcontrolllc.com/#org' },
+    },
+    {
       '@type': 'FAQPage',
       '@id': `${URL_}#faq`,
       mainEntity: FAQS.map((f) => ({

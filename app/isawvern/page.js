@@ -100,6 +100,7 @@ const INQUIRY = 'mailto:everett@cloudcontrolllc.com?subject=iSawVern%20Partner%2
 
 /* ---------------- nav ---------------- */
 const NAV_LINKS = [
+  { label: 'Video', href: '#video' },
   { label: 'Mission', href: '#mission' },
   { label: 'How it works', href: '#how' },
   { label: 'For defenders', href: '#defenders' },
@@ -228,6 +229,37 @@ export default function ISawVernPage() {
             </div>
             <p className="mt-4 text-center font-mono text-[10px] uppercase tracking-[0.18em] text-sky-light/50">Receptionist mode: on &middot; Licensed attorney: no</p>
           </div>
+        </div>
+      </section>
+
+      {/* ===== EXPLAINER VIDEO ===== */}
+      <section id="video" className="relative bg-navy-deep px-6 py-20 md:px-10 md:py-24">
+        <div className="mx-auto max-w-5xl">
+          <Reveal>
+            <p className="mb-3 font-mono text-xs uppercase tracking-[0.25em] text-wheat-light">Watch · 4:54</p>
+            <h2 className="font-serif max-w-3xl text-3xl font-medium leading-[1.15] text-cream md:text-5xl">
+              Meet Vern in <span className="italic text-wheat-light">five minutes.</span>
+            </h2>
+            <p className="mt-5 max-w-3xl text-lg leading-relaxed text-sky-light/80">
+              How an AI receptionist answers every call for a public defender office, what it never asks, and what the founding pilot includes.
+            </p>
+          </Reveal>
+          <Reveal y={24}>
+            <div className="mt-10 overflow-hidden rounded-2xl border border-white/10 bg-navy-900 shadow-2xl shadow-black/40">
+              <video
+                className="block aspect-video w-full"
+                controls
+                playsInline
+                preload="none"
+                poster="/isawvern/isawvern-explainer-poster.jpg"
+                aria-label="iSawVern explainer video: an AI receptionist and legal navigator for public defender offices"
+              >
+                <source src="/isawvern/isawvern-explainer.mp4" type="video/mp4" />
+                Your browser can&apos;t play this video. <a href="/isawvern/isawvern-explainer.mp4" className="underline">Download the iSawVern explainer (MP4)</a>.
+              </video>
+            </div>
+            <p className="mt-4 text-sm text-sky-light/60">AI-generated explainer. Legal navigation, not legal advice. The ledger features shown are in development.</p>
+          </Reveal>
         </div>
       </section>
 
