@@ -1,6 +1,6 @@
 import LiveRequest from './LiveRequest';
 
-const VIDEO_ID = 'hVURPowuHow';
+const VIDEO_ID = 'oi_6n3xRiUw';
 const PAY_TO ='0x364Acca7A7B3de50a08A866080aF7E73eb908b90';
 const PAYMENTS_URL = `https://sepolia.basescan.org/address/${PAY_TO}`;
 const FIRST_TX = 'https://sepolia.basescan.org/tx/0x7c31cf9fc6613a5b882e24e39dbd270a4121ea3b8b7b3af73e05feee8a4f96bd';
@@ -88,7 +88,7 @@ export default function X402Page() {
             <iframe
               className="absolute inset-0 h-full w-full"
               src={`https://www.youtube-nocookie.com/embed/${VIDEO_ID}?rel=0`}
-              title="x402 Machine Payments: Get Paid by the AI Agents Reading Your Website"
+              title="x402: The Unpaid AI Problem (And How Websites Get Paid)"
               loading="lazy"
               allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowFullScreen
