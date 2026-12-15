@@ -9,6 +9,7 @@
  */
 
 import SongPlayer from './SongPlayer';
+import ProofOfWorthLive from './ProofOfWorthLive';
 
 const AMAZON_KINDLE_PLAIN = 'https://www.amazon.com/dp/B0HLDLZ9V8';
 // Amazon Attribution: paste the full tracking URL Amazon Ads gives you for a
@@ -386,6 +387,8 @@ export default function ProofOfWorthPressPage() {
           </ol>
         </div>
       </section>
+
+      <ProofOfWorthLive />
 
       {/* ---------- the imprint ---------- */}
       <section id="imprint" className="border-t border-white/10 bg-navy-deep px-6 py-20 md:px-10 md:py-28">
