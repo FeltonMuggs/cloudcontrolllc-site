@@ -1,6 +1,7 @@
 import LiveRequest from './LiveRequest';
 
-const PAY_TO = '0x364Acca7A7B3de50a08A866080aF7E73eb908b90';
+const VIDEO_ID = 'hVURPowuHow';
+const PAY_TO ='0x364Acca7A7B3de50a08A866080aF7E73eb908b90';
 const PAYMENTS_URL = `https://sepolia.basescan.org/address/${PAY_TO}`;
 const FIRST_TX = 'https://sepolia.basescan.org/tx/0x7c31cf9fc6613a5b882e24e39dbd270a4121ea3b8b7b3af73e05feee8a4f96bd';
 const CONTACT = 'mailto:everett@cloudcontrolllc.com?subject=x402%20Machine%20Payments';
@@ -65,8 +66,9 @@ export default function X402Page() {
             The web has had a &ldquo;Payment Required&rdquo; code (HTTP 402) since the 1990s that almost nobody used. The x402 protocol finally puts it to work, so AI agents and apps can pay a few cents for a page or an API call, with no account and no card.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a href="#try" className="rounded-full bg-wheat px-6 py-3 text-sm font-semibold text-navy-900 transition-transform hover:scale-[1.04]">See the price tag live</a>
-            <a href="#how" className="rounded-full border border-white/25 px-6 py-3 text-sm font-semibold text-cream transition-colors hover:border-wheat/60">How it works</a>
+            <a href="#watch" className="rounded-full bg-wheat px-6 py-3 text-sm font-semibold text-navy-900 transition-transform hover:scale-[1.04]">Watch the explainer</a>
+            <a href="#try" className="rounded-full border border-white/25 px-6 py-3 text-sm font-semibold text-cream transition-colors hover:border-wheat/60">See the price tag live</a>
+            
           </div>
           <div className="mt-10 flex max-w-2xl items-start gap-3 rounded-2xl border border-field/40 bg-field/10 p-5 text-sm leading-relaxed text-sky-light/85">
             <span className="mt-1.5 h-2 w-2 flex-none rounded-full bg-field" style={{ animation: 'pulse 2s cubic-bezier(0.4,0,0.6,1) infinite' }} />
@@ -74,6 +76,25 @@ export default function X402Page() {
               <strong className="text-cream">Live on a test network.</strong> This demo runs on Base Sepolia, where the USDC is free test money with no value. Price per unlock: <strong className="text-cream">0.01 test USDC</strong>.
             </p>
           </div>
+        </div>
+      </section>
+
+      {/* ===== VIDEO ===== */}
+      <section id="watch" className="px-6 py-20 md:px-10">
+        <div className="mx-auto max-w-5xl">
+          <p className="mb-3 font-mono text-xs uppercase tracking-[0.25em] text-wheat">Watch the explainer</p>
+          <h2 className="font-serif text-3xl font-medium md:text-5xl">x402 in five minutes</h2>
+          <div className="relative mt-8 overflow-hidden rounded-2xl border border-white/10 shadow-2xl shadow-black/40" style={{ paddingTop: '56.25%' }}>
+            <iframe
+              className="absolute inset-0 h-full w-full"
+              src={`https://www.youtube-nocookie.com/embed/${VIDEO_ID}?rel=0`}
+              title="x402 Machine Payments: Get Paid by the AI Agents Reading Your Website"
+              loading="lazy"
+              allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+            />
+          </div>
+          <p className="mt-3 text-sm text-sky-light/60">Narration and illustrations are AI-generated.</p>
         </div>
       </section>
 
