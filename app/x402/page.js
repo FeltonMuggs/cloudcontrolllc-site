@@ -5,7 +5,7 @@ const PAY_TO ='0x364Acca7A7B3de50a08A866080aF7E73eb908b90';
 const PAYMENTS_URL = `https://sepolia.basescan.org/address/${PAY_TO}`;
 const FIRST_TX = 'https://sepolia.basescan.org/tx/0x7c31cf9fc6613a5b882e24e39dbd270a4121ea3b8b7b3af73e05feee8a4f96bd';
 const CONTACT = 'mailto:everett@cloudcontrolllc.com?subject=x402%20Machine%20Payments';
-const BOOK = 'https://calendly.com/everett-cloudcontrolllc/gba-intro-w-everett';
+const BOOK = 'https://calendly.com/everett-cloudcontrolllc';
 
 const STEPS = [
   { n: '1', title: 'Ask', text: 'An AI agent or app requests a page, a dataset or an API call, the same way a browser would.' },
