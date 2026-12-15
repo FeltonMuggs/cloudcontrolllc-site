@@ -165,7 +165,7 @@ const HOW_STEPS = [
 
 const DEFENDER_POINTS = [
   { t: 'Sovereign deployment', b: 'Designed to run as sovereign AI inside the office’s own environment, so client data never leaves the custody of the defender.' },
-  { t: 'Evidence & discovery integrity', b: 'Hash-anchored intake and discovery records make alterations detectable, giving counsel a tamper-evident chain of what was received and when.' },
+  { t: 'Evidence & discovery integrity', b: 'In development: hash-anchored intake records designed to make alterations detectable.' },
   { t: 'Chain-agnostic by design', b: 'The ledger layer is built to anchor to more than one network, with no lock-in to a single chain or vendor.' },
   { t: 'Assessed, not asserted', b: 'Built toward an independent Government Blockchain Association BMM maturity assessment before any production pilot.' },
 ];
@@ -196,13 +196,13 @@ export default function ISawVernPage() {
               <span className="italic text-wheat-light">navigated.</span>
             </h1>
             <p className="mt-8 max-w-2xl text-lg leading-relaxed text-sky-light/85 md:text-xl">
-              Vern is an AI legal navigator for people who feel the justice system is being used against them. He reads the record, names the procedure, and shows the next move &mdash; with every step headed for a public ledger so the account can&rsquo;t be rewritten later.
+              Vern is an AI receptionist for public defender offices. He&rsquo;s built to answer the line, take a short message for the attorney, and help callers find the office that covers their court. He&rsquo;s not a lawyer, and he won&rsquo;t ask what happened in your case.
             </p>
             <div className="mt-10 flex flex-wrap items-center gap-4">
               {VERN_WIDGET_ENABLED && (
                 <a href="#talk-to-vern" onClick={talkToVern} className="rounded-full bg-wheat px-7 py-3.5 text-sm font-semibold text-navy-900 shadow-xl shadow-wheat/25 transition-transform hover:scale-[1.04] active:scale-95">Talk to Vern &rarr;</a>
               )}
-              <a href={`${VERN_SITE}/case-file`} target="_blank" rel="noopener noreferrer" className="rounded-full border border-wheat/60 bg-navy-900/30 px-7 py-3.5 text-sm font-semibold text-wheat-light backdrop-blur-xs transition-colors hover:border-wheat hover:text-wheat">Upload your papers</a>
+              <a href={`${VERN_SITE}/#waitlist`} target="_blank" rel="noopener noreferrer" className="rounded-full border border-wheat/60 bg-navy-900/30 px-7 py-3.5 text-sm font-semibold text-wheat-light backdrop-blur-xs transition-colors hover:border-wheat hover:text-wheat">Join the waitlist</a>
               <a href="#defenders" className="rounded-full border border-sky-light/40 bg-navy-900/30 px-7 py-3.5 text-sm font-semibold text-cream backdrop-blur-xs transition-colors hover:border-wheat hover:text-wheat-light">For defender offices &amp; firms</a>
             </div>
             <p id="talk-to-vern" className="mt-5 max-w-xl font-mono text-[10px] uppercase leading-relaxed tracking-[0.16em] text-sky-light/60">
@@ -272,7 +272,7 @@ export default function ISawVernPage() {
               If the system can be rewritten, it can be used against you.
             </h2>
             <p className="mt-6 max-w-3xl text-lg leading-relaxed text-sky-light/80">
-              iSawVern extends Cloud Control&rsquo;s data-integrity work to the place it matters most for an individual: their own case. Vern gives people a plain-language guide through procedure and a verifiable record of what they were told &mdash; the same golden-thread principle we apply to infrastructure, applied to due process.
+              iSawVern extends Cloud Control&rsquo;s data-integrity work to the place it matters most for an individual: their own case. Vern helps callers reach the right public defender office and leave a clear message, so fewer calls go unanswered.
             </p>
           </Reveal>
           <Reveal stagger className="mt-14 grid gap-8 md:grid-cols-3">
@@ -314,7 +314,7 @@ export default function ISawVernPage() {
               A navigator for the client. <span className="italic text-wheat-light">An integrity layer for the office.</span>
             </h2>
             <p className="mt-6 max-w-3xl text-lg leading-relaxed text-sky-light/80">
-              We are seeking a founding public defender office or law group to shape a pilot. Vern answers the office line and takes clean messages, with no case facts spoken on an unprotected call; the ledger gives the office a tamper-evident record of intake and discovery.
+              We are seeking a founding public defender office or law group to shape a pilot. Vern answers the office line and takes clean messages, with no case facts spoken on an unprotected call. A tamper-evident record of intake messages is in development.
             </p>
           </Reveal>
           <Reveal stagger className="mt-14 grid gap-6 md:grid-cols-2">
