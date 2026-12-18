@@ -10,7 +10,7 @@ export const metadata = {
   metadataBase: new URL('https://cloudcontrolllc.com'),
   title: 'Cloud Control LLC - Verifiable Infrastructure, From the Ground Up',
   description:
-    'The digital foundation for real infrastructure - GBA-certified blockchain for verifiable trust, compliance, and performance across the built environment.',
+    'The digital foundation for real infrastructure: blockchain for verifiable trust, compliance and performance across the built environment.',
   icons: {
     icon: '/logo.png',
     shortcut: '/logo.png',
