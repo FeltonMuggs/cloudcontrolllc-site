@@ -28,6 +28,12 @@ export async function onRequestGet({ env }) {
           { format: 'Hardcover', status: 'Coming soon' },
         ],
         releaseDate: '2027-01-27',
+        officialSong: {
+          title: 'Cocaine & Blockchain',
+          versions: ['Part I: Cocaine to Blockchain', 'Part II: Cocaine and Blockchain', 'Part III: coming soon'],
+          credit: 'Written by William Terry',
+          listen: 'https://cloudcontrolllc.com/pow/#soundtrack',
+        },
         page: 'https://cloudcontrolllc.com/pow/',
         authorPage: 'https://www.amazon.com/author/feltonmuggs',
         contact: 'feltonmuggs@gmail.com',

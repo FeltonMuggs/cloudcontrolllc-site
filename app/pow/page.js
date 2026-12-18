@@ -9,17 +9,7 @@
  */
 
 import ProofOfWorthLive from './ProofOfWorthLive';
-
-// THE SOUNDTRACK. Flip `cleared` to true ONLY after the songwriter's written OK
-// (paid Suno plan confirmed + permission to use with credit). Then drop the MP3 at
-// public/pow/cocaine-and-blockchain-song.mp3. Until then the section shows no name.
-const SONG = {
-  cleared: false,
-  title: 'Cocaine and Blockchain',
-  artist: 'Bill Terry',
-  audioSrc: '/pow/cocaine-and-blockchain-song.mp3',
-  spotifyUrl: '', // optional: the artist's Spotify link, if he wants one
-};
+import Soundtrack from './Soundtrack'; // the official song, three parts — tracks + credit live in Soundtrack.js
 
 const AMAZON_KINDLE_PLAIN = 'https://www.amazon.com/dp/B0HLDLZ9V8';
 // Amazon Attribution: paste the full tracking URL Amazon Ads gives you for a
@@ -397,52 +387,8 @@ export default function ProofOfWorthPressPage() {
         </div>
       </section>
 
-      {/* ---------- the soundtrack ---------- */}
-      <section id="soundtrack" className="px-6 pb-20 md:px-10 md:pb-28">
-        <div className="mx-auto max-w-6xl rounded-3xl border border-wheat/30 bg-linear-to-br from-wheat/[0.08] via-navy/60 to-sky/[0.06] p-8 md:p-12">
-          <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
-            <div>
-              <p className="font-mono text-xs uppercase tracking-[0.25em] text-wheat">The soundtrack</p>
-              <h2 className="mt-3 font-serif text-3xl font-medium leading-tight text-cream md:text-4xl">
-                {SONG.cleared ? <>&ldquo;{SONG.title}&rdquo;</> : 'The book has a song.'}
-              </h2>
-              <p className="mt-5 text-lg leading-relaxed text-sky-light/80">
-                An original track written for the book: fast-lane energy for the 4 a.m. years, and a summer groove for what came after.
-              </p>
-              {SONG.cleared && (
-                <p className="mt-4 font-mono text-sm text-sky-light/70">
-                  Music: &ldquo;{SONG.title}&rdquo; by{' '}
-                  {SONG.spotifyUrl ? (
-                    <a href={SONG.spotifyUrl} target="_blank" rel="noopener noreferrer" className="text-wheat hover:underline">
-                      {SONG.artist}
-                    </a>
-                  ) : (
-                    SONG.artist
-                  )}
-                </p>
-              )}
-            </div>
-            <div>
-              {SONG.cleared ? (
-                <audio controls preload="none" src={SONG.audioSrc} className="w-full" />
-              ) : (
-                <div className="rounded-2xl border border-white/10 bg-navy/70 p-6 text-center">
-                  <p className="font-serif text-xl text-cream">Dropping before release day</p>
-                  <p className="mt-2 text-sm text-sky-light/65">Follow Felton Muggs to hear it first.</p>
-                  <a
-                    href="https://www.youtube.com/@FeltonMuggs"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-5 inline-block rounded-full border border-white/20 px-5 py-2.5 text-sm font-semibold text-cream transition-colors hover:border-wheat/60 hover:text-wheat-light"
-                  >
-                    Subscribe on YouTube
-                  </a>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* ---------- the soundtrack (Soundtrack.js) ---------- */}
+      <Soundtrack />
 
       <ProofOfWorthLive />
 
