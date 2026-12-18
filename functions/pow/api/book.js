@@ -30,7 +30,7 @@ export async function onRequestGet({ env }) {
         releaseDate: '2027-01-27',
         officialSong: {
           title: 'Cocaine & Blockchain',
-          versions: ['Part I: Cocaine to Blockchain', 'Part II: Cocaine and Blockchain', 'Part III: coming soon'],
+          versions: ['Part I: Cocaine and Blockchain', 'Part II: Cocaine and Blockchain (Never Gave Up)', 'Part III: Cocaine to Blockchain'],
           credit: 'Written by William Terry',
           listen: 'https://cloudcontrolllc.com/pow/#soundtrack',
         },

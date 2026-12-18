@@ -13,29 +13,30 @@ import { useEffect, useRef, useState } from 'react';
 export const SONGWRITER_CREDIT = 'Written by William Terry';
 
 export const TRACKS = [
+  // Parts follow Bill's version order: v1 (Dec 12), v2 (Dec 14), v3 (Dec 14).
   {
     part: 'I',
-    name: 'Cocaine to Blockchain',
+    name: 'Cocaine and Blockchain',
     place: 'Panama',
-    line: 'Grew up Panama, where the world was enough.',
+    line: "Been to Panama, put in the work. I proved my worth.",
     cover: '/pow/song/part-1-cover.webp',
-    src: '/pow/song/part-1-cocaine-to-blockchain.mp3',
+    src: '/pow/song/part-1-cocaine-and-blockchain-v1.mp3',
   },
   {
     part: 'II',
-    name: 'Cocaine and Blockchain',
+    name: 'Cocaine and Blockchain (Never Gave Up)',
     place: 'The fast lane',
-    line: "Been through the wringer, but I get back up.",
+    line: 'Storms came hard, but I survived.',
     cover: '/pow/song/part-2-cover.webp',
-    src: '/pow/song/part-2-cocaine-and-blockchain.mp3',
+    src: '/pow/song/part-2-cocaine-and-blockchain-v2.mp3',
   },
   {
     part: 'III',
-    name: 'Proof of Worth',
+    name: 'Cocaine to Blockchain',
     place: 'The block',
-    line: 'Same drive, new ledger.',
+    line: 'What you build with love, it only comes back to you.',
     cover: '/pow/song/part-3-cover.webp',
-    src: '', // TODO: third version's MP3
+    src: '/pow/song/part-3-cocaine-to-blockchain-v3.mp3',
   },
 ];
 
