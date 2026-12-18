@@ -7,6 +7,7 @@
 - [Book card (free JSON)](https://cloudcontrolllc.com/pow/api/book): facts, structure, editions, and the price list of paid items
 - [Agent brief (paid, x402, USDC)](https://cloudcontrolllc.com/pow/api/item/agent-brief): summary, structure, themes, reader fit, approved quotes and guardrails for recommending the book
 - [Public payment ledger (free JSON)](https://cloudcontrolllc.com/pow/api/ledger)
+- [OpenAPI discovery document](https://cloudcontrolllc.com/openapi.json): routes, prices and x402 payment info
 
 ## Links
 
