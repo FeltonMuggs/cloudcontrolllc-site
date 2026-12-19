@@ -10,13 +10,16 @@
 
 import SongPlayer from './SongPlayer';
 import ProofOfWorthLive from './ProofOfWorthLive';
+import ReaderSignup from './ReaderSignup';
+import { EXCERPT, EXCERPT_TITLE } from './excerpt';
 
 const AMAZON_KINDLE_PLAIN = 'https://www.amazon.com/dp/B0HLDLZ9V8';
 // Amazon Attribution: paste the full tracking URL Amazon Ads gives you for a
 // "Website - cloudcontrolllc.com/pow" tag here. Every pre-order button on the page
 // switches to it, so pre-orders from this page show up in your Attribution report.
 // Leave empty to use the plain Amazon link.
-const AMAZON_ATTRIBUTION_URL = '';
+const AMAZON_ATTRIBUTION_URL =
+  'https://www.amazon.com/dp/B0HLDLZ9V8?maas=maas_adg_47891EFE41EBBB3139400D8E93193DA8_afap_abs&ref_=aa_maas&tag=maas';
 const AMAZON_KINDLE = AMAZON_ATTRIBUTION_URL || AMAZON_KINDLE_PLAIN;
 const AMAZON_FOLLOW = 'https://www.amazon.com/e/B0HLGZCW7H';
 const AMAZON_AUTHOR = 'https://www.amazon.com/author/feltonmuggs';
@@ -257,7 +260,8 @@ export default function ProofOfWorthPressPage() {
               </a>
             </div>
             <p className="mt-4 text-sm text-sky-light/60">
-              Kindle release {RELEASE_DATE} &middot; Included with Kindle Unlimited &middot; Follow on Amazon for a release-day alert
+              Kindle release {RELEASE_DATE} &middot; Included with Kindle Unlimited &middot;{' '}
+              <a href="#excerpt" className="font-semibold text-wheat hover:text-wheat-light">Read the opening free &rarr;</a>
             </p>
           </div>
 
@@ -385,6 +389,55 @@ export default function ProofOfWorthPressPage() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      {/* ---------- free excerpt + reader signup ---------- */}
+      <section id="excerpt" className="border-t border-white/10 bg-navy-deep px-6 py-20 md:px-10 md:py-28">
+        <div className="mx-auto grid max-w-6xl gap-14 lg:grid-cols-[1.25fr_0.75fr] lg:gap-20">
+          <article>
+            <p className="font-mono text-xs uppercase tracking-[0.25em] text-wheat">Read the opening &middot; free</p>
+            <h2 className="mt-3 font-serif text-3xl font-medium leading-tight text-cream md:text-4xl">{EXCERPT_TITLE}</h2>
+            <div className="mt-8 space-y-5 font-serif text-lg leading-relaxed text-sky-light/90">
+              {EXCERPT.slice(0, 5).map((p, i) => (
+                <p key={i}>{p}</p>
+              ))}
+            </div>
+            <details className="group mt-5">
+              <summary className="cursor-pointer list-none font-semibold text-wheat hover:text-wheat-light [&::-webkit-details-marker]:hidden">
+                <span className="group-open:hidden">Keep reading &darr;</span>
+                <span className="hidden group-open:inline">Show less &uarr;</span>
+              </summary>
+              <div className="mt-5 space-y-5 font-serif text-lg leading-relaxed text-sky-light/90">
+                {EXCERPT.slice(5).map((p, i) => (
+                  <p key={i}>{p}</p>
+                ))}
+              </div>
+              <div className="mt-8 flex flex-wrap items-center gap-4 border-t border-white/10 pt-6">
+                <p className="text-sky-light/80">The rest of the story starts in Panama.</p>
+                <a
+                  href={AMAZON_KINDLE}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-full bg-wheat px-6 py-3 text-sm font-semibold text-navy-900 transition-transform hover:scale-[1.04]"
+                >
+                  Pre-order the Kindle edition &middot; $9.99
+                </a>
+              </div>
+            </details>
+          </article>
+          <aside id="signup" className="lg:sticky lg:top-28 lg:self-start">
+            <div className="rounded-2xl border border-wheat/40 bg-wheat/[0.07] p-7">
+              <p className="font-mono text-xs uppercase tracking-[0.25em] text-wheat">Release-day alert</p>
+              <h2 className="mt-3 font-serif text-2xl font-medium leading-tight text-cream md:text-3xl">Be first to know on January 27.</h2>
+              <p className="mt-3 leading-relaxed text-sky-light/80">
+                One email on launch day. Want to read it early? Tick the box for a free advance copy in exchange for an honest review.
+              </p>
+              <div className="mt-6">
+                <ReaderSignup />
+              </div>
+            </div>
+          </aside>
         </div>
       </section>
 
