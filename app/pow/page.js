@@ -137,8 +137,8 @@ function bookJsonLd() {
       {
         '@type': 'Book',
         '@id': BOOK_ID,
-        name: 'Cocaine & Blockchain: A Proof of Worth Story',
-        alternateName: 'Cocaine and Blockchain',
+        name: 'Cocaine 2 Blockchain: A Proof of Worth Story',
+        alternateName: 'Cocaine & Blockchain',
         author: { '@id': AUTHOR_ID },
         publisher: { '@id': PUBLISHER_ID },
         genre: ['Memoir', 'Autobiography'],
@@ -153,7 +153,7 @@ function bookJsonLd() {
         '@type': 'Person',
         '@id': AUTHOR_ID,
         name: 'Felton Muggs',
-        description: 'Author of Cocaine & Blockchain: A Proof of Worth Story.',
+        description: 'Author of Cocaine 2 Blockchain: A Proof of Worth Story.',
         url: PAGE_URL,
         sameAs: SOCIALS.map((s) => s.href),
       },
@@ -169,7 +169,7 @@ function bookJsonLd() {
         '@type': 'WebPage',
         '@id': `${PAGE_URL}#webpage`,
         url: PAGE_URL,
-        name: 'Cocaine & Blockchain by Felton Muggs | Proof of Worth Press',
+        name: 'Cocaine 2 Blockchain by Felton Muggs | Proof of Worth Press',
         mainEntity: { '@id': BOOK_ID },
         isPartOf: { '@type': 'WebSite', name: 'Cloud Control LLC', url: 'https://cloudcontrolllc.com/' },
         breadcrumb: {
@@ -227,7 +227,7 @@ export default function ProofOfWorthPressPage() {
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.25em] text-wheat">Proof of Worth Press &middot; First title</p>
             <h1 className="mt-5 font-serif text-5xl font-medium leading-[1.02] tracking-tight text-cream md:text-7xl">
-              Cocaine <span className="text-wheat">&amp;</span> Blockchain
+              Cocaine <span className="text-wheat">2</span> Blockchain
             </h1>
             <p className="mt-4 font-serif text-2xl italic text-sky-light md:text-3xl">A Proof of Worth Story</p>
             <p className="mt-2 text-lg text-sky-light/80">by <span className="font-semibold text-cream">Felton Muggs</span></p>
@@ -487,7 +487,7 @@ export default function ProofOfWorthPressPage() {
               and nobody can rig the table.
             </p>
             <p>
-              <span className="font-semibold text-cream">Cocaine &amp; Blockchain: A Proof of Worth Story</span> is his first book, written
+              <span className="font-semibold text-cream">Cocaine 2 Blockchain: A Proof of Worth Story</span> is his first book, written
               from the Northern Neck of Virginia.
             </p>
           </div>

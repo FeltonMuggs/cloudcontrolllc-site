@@ -47,7 +47,7 @@ export async function onRequestGet({ request, env, params }) {
         explorer: explorerTx(paid.network, paid.transaction),
         ledger: 'https://cloudcontrolllc.com/pow/#ledger',
       },
-      book: { title: 'Cocaine & Blockchain: A Proof of Worth Story', author: 'Felton Muggs', preorder: 'https://www.amazon.com/dp/B0HLDLZ9V8' },
+      book: { title: 'Cocaine 2 Blockchain: A Proof of Worth Story', author: 'Felton Muggs', preorder: 'https://www.amazon.com/dp/B0HLDLZ9V8' },
     },
     200,
     paid.responseHeaders

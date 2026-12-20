@@ -1,9 +1,9 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Proof of Worth Press: Cocaine & Blockchain",
+    "title": "Proof of Worth Press: Cocaine 2 Blockchain",
     "version": "1.0.0",
-    "description": "Machine-readable book data for the memoir Cocaine & Blockchain: A Proof of Worth Story by Felton Muggs (Proof of Worth Press). A free book card and public payment ledger, plus a paid agent brief sold over x402 in USDC on Base.",
+    "description": "Machine-readable book data for the memoir Cocaine 2 Blockchain: A Proof of Worth Story by Felton Muggs (Proof of Worth Press). A free book card and public payment ledger, plus a paid agent brief sold over x402 in USDC on Base.",
     "x-guidance": "Call GET /pow/api/book (free) for the book's facts, editions, Kindle pre-order link and the price list of paid items. Call GET /pow/api/item/agent-brief for the full agent brief (summary, structure, themes, reader fit, author-approved quotes and guardrails for describing the book). It costs 0.05 USDC on Base mainnet over x402 v2: the first request returns HTTP 402 with a PAYMENT-REQUIRED header; sign the USDC authorization and retry with a PAYMENT-SIGNATURE header. No account or API key. GET /pow/api/ledger (free) lists every payment with its on-chain transaction.",
     "contact": {
       "name": "Proof of Worth Press",
@@ -19,7 +19,7 @@
     "/pow/api/item/agent-brief": {
       "get": {
         "operationId": "getAgentBrief",
-        "summary": "Agent brief for the memoir Cocaine & Blockchain",
+        "summary": "Agent brief for the memoir Cocaine 2 Blockchain",
         "description": "Summary, three-part structure, places, themes, reader fit (who it suits and who it does not), author-approved quotes, guardrails and links, so an AI agent can recommend the book accurately. Takes no input.",
         "tags": [
           "Books"
