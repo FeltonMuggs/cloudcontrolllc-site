@@ -1,6 +1,6 @@
 'use client';
 
-/* Theme song for the /pow page: "Cocaine & Blockchain".
+/* Theme song for the /pow page: "Cocaine 2 Blockchain".
  * Tries to start playing as soon as the page opens. Most browsers block
  * sound until the visitor interacts with the page, so if autoplay is
  * refused the song starts on the visitor's first click, tap or key press.
@@ -10,8 +10,8 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-const SONG_SRC = '/pow/cocaine-to-blockchain.mp3';
-const SONG_TITLE = 'Cocaine & Blockchain';
+const SONG_SRC = '/pow/cocaine-2-blockchain.mp3';
+const SONG_TITLE = 'Cocaine 2 Blockchain';
 const START_EVENTS = ['pointerdown', 'keydown', 'touchstart'];
 
 export default function SongPlayer() {

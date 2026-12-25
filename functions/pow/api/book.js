@@ -12,7 +12,7 @@ export async function onRequestGet({ env }) {
   return json(
     {
       book: {
-        title: 'Cocaine & Blockchain: A Proof of Worth Story',
+        title: 'Cocaine 2 Blockchain: A Proof of Worth Story',
         author: 'Felton Muggs',
         publisher: 'Proof of Worth Press',
         genre: ['Memoir'],

@@ -93,7 +93,7 @@ const SOCIALS = [
   { label: 'TikTok', handle: '@feltonmuggs', href: 'https://www.tiktok.com/@feltonmuggs' },
   { label: 'Instagram', handle: '@feltonmuggs', href: 'https://www.instagram.com/feltonmuggs/' },
   { label: 'X', handle: '@FeltonMuggs', href: 'https://x.com/FeltonMuggs' },
-  { label: 'Facebook', handle: 'Cocaine & Blockchain', href: 'https://www.facebook.com/profile.php?id=61594709701612' },
+  { label: 'Facebook', handle: 'Cocaine 2 Blockchain', href: 'https://www.facebook.com/profile.php?id=61594709701612' },
   { label: 'Amazon', handle: 'Felton Muggs author page', href: AMAZON_AUTHOR },
 ];
 
@@ -137,14 +137,14 @@ function bookJsonLd() {
       {
         '@type': 'Book',
         '@id': BOOK_ID,
-        name: 'Cocaine & Blockchain: A Proof of Worth Story',
-        alternateName: 'Cocaine and Blockchain',
+        name: 'Cocaine 2 Blockchain: A Proof of Worth Story',
+        alternateName: 'Cocaine & Blockchain',
         author: { '@id': AUTHOR_ID },
         publisher: { '@id': PUBLISHER_ID },
         genre: ['Memoir', 'Autobiography'],
         about: ['Online poker', 'Blockchain', 'Proof of worth'],
         inLanguage: 'en',
-        image: `${PAGE_URL}cocaine-and-blockchain-cover.webp`,
+        image: `${PAGE_URL}cocaine-2-blockchain-cover.webp`,
         url: PAGE_URL,
         sameAs: [AMAZON_KINDLE_PLAIN],
         workExample,
@@ -153,7 +153,7 @@ function bookJsonLd() {
         '@type': 'Person',
         '@id': AUTHOR_ID,
         name: 'Felton Muggs',
-        description: 'Author of Cocaine & Blockchain: A Proof of Worth Story.',
+        description: 'Author of Cocaine 2 Blockchain: A Proof of Worth Story.',
         url: PAGE_URL,
         sameAs: SOCIALS.map((s) => s.href),
       },
@@ -162,14 +162,14 @@ function bookJsonLd() {
         '@id': PUBLISHER_ID,
         name: 'Proof of Worth Press',
         url: PAGE_URL,
-        logo: `${PAGE_URL}cocaine-and-blockchain-cover.webp`,
+        logo: `${PAGE_URL}cocaine-2-blockchain-cover.webp`,
         email: BOOK_EMAIL,
       },
       {
         '@type': 'WebPage',
         '@id': `${PAGE_URL}#webpage`,
         url: PAGE_URL,
-        name: 'Cocaine & Blockchain by Felton Muggs | Proof of Worth Press',
+        name: 'Cocaine 2 Blockchain by Felton Muggs | Proof of Worth Press',
         mainEntity: { '@id': BOOK_ID },
         isPartOf: { '@type': 'WebSite', name: 'Cloud Control LLC', url: 'https://cloudcontrolllc.com/' },
         breadcrumb: {
@@ -227,7 +227,7 @@ export default function ProofOfWorthPressPage() {
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.25em] text-wheat">Proof of Worth Press &middot; First title</p>
             <h1 className="mt-5 font-serif text-5xl font-medium leading-[1.02] tracking-tight text-cream md:text-7xl">
-              Cocaine <span className="text-wheat">&amp;</span> Blockchain
+              Cocaine <span className="text-wheat">2</span> Blockchain
             </h1>
             <p className="mt-4 font-serif text-2xl italic text-sky-light md:text-3xl">A Proof of Worth Story</p>
             <p className="mt-2 text-lg text-sky-light/80">by <span className="font-semibold text-cream">Felton Muggs</span></p>
@@ -273,10 +273,10 @@ export default function ProofOfWorthPressPage() {
                   {/* front cover */}
                   <div className="relative backface-hidden transform-[translateZ(11px)]">
                     <img
-                      src="/pow/cocaine-and-blockchain-cover.webp"
-                      alt="Cover of Cocaine and Blockchain by Felton Muggs: glowing gold and blue hexagonal circuit lines around the title"
-                      width="585"
-                      height="961"
+                      src="/pow/cocaine-2-blockchain-cover.webp"
+                      alt="Cover of Cocaine 2 Blockchain by Felton Muggs: glowing gold and blue hexagonal circuit lines around the title"
+                      width="1170"
+                      height="1922"
                       fetchPriority="high"
                       className="block w-full rounded-r-md rounded-l-sm shadow-[0_40px_80px_-20px_rgba(0,0,0,0.8)] ring-1 ring-white/10"
                     />
@@ -285,10 +285,10 @@ export default function ProofOfWorthPressPage() {
                   {/* back cover */}
                   <div className="absolute inset-0 backface-hidden transform-[rotateY(180deg)_translateZ(11px)]">
                     <img
-                      src="/pow/cocaine-and-blockchain-back.webp"
-                      alt="Back cover of Cocaine and Blockchain: The Felton Muggs Story, a digital persona's evolution, with support for BlockAide Union Foundation at blockaide.org"
-                      width="585"
-                      height="961"
+                      src="/pow/cocaine-2-blockchain-back.webp"
+                      alt="Back cover of Cocaine 2 Blockchain: The Felton Muggs Story, a digital persona's evolution, with support for BlockAide Union Foundation at blockaide.org"
+                      width="1170"
+                      height="1922"
                       loading="lazy"
                       className="block h-full w-full rounded-l-md rounded-r-sm shadow-[0_40px_80px_-20px_rgba(0,0,0,0.8)] ring-1 ring-white/10"
                     />
@@ -487,7 +487,7 @@ export default function ProofOfWorthPressPage() {
               and nobody can rig the table.
             </p>
             <p>
-              <span className="font-semibold text-cream">Cocaine &amp; Blockchain: A Proof of Worth Story</span> is his first book, written
+              <span className="font-semibold text-cream">Cocaine 2 Blockchain: A Proof of Worth Story</span> is his first book, written
               from the Northern Neck of Virginia.
             </p>
           </div>
