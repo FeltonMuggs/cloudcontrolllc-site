@@ -14,7 +14,7 @@ export const metadata = {
     type: 'book',
     images: [
       {
-        url: '/pow/og.jpg',
+        url: '/pow/cocaine-2-blockchain-og.jpg',
         width: 1200,
         height: 630,
         alt: 'Cocaine 2 Blockchain: A Proof of Worth Story by Felton Muggs — Proof of Worth Press',
@@ -26,7 +26,7 @@ export const metadata = {
     site: '@FeltonMuggs',
     title: 'Cocaine 2 Blockchain — A Proof of Worth Story',
     description: 'The first title from Proof of Worth Press. Kindle pre-order open now.',
-    images: ['/pow/og.jpg'],
+    images: ['/pow/cocaine-2-blockchain-og.jpg'],
   },
 };
 
